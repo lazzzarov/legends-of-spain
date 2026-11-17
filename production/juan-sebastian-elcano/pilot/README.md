@@ -16,16 +16,27 @@ On the site now: four silent 6-second loops in story mode (`public/media/juan-se
 
 Rebuild the film: `python assemble.py` (needs ffmpeg). The script holds the beat timings, captions and narration text.
 
-## Credits used: 193 of about 718 (estimate was about 270)
+## Credits used: 248 of about 718 (approved estimate about 270)
 
-| Step                | Model                                                      | Jobs          | Notes                                                                                                                                                |
-| ------------------- | ---------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Character reference | Nano Banana (requested Pro; the service ran Nano Banana 2) | 1             | face from the public-domain engraving                                                                                                                |
-| Keyframe stills     | same                                                       | 7 + 4 retakes | retakes: beat 4 (ship read as an open boat), beat 5 (flag, comb morions), beat 7 twice (modern coastlines and lettering; replaced by a compass rose) |
-| Shots               | Kling 3.0 standard, silent                                 | 7             | 6–10 s each                                                                                                                                          |
-| Comparison shot     | Seedance 2.5, 720p                                         | 1             | beat 6; used in the film (better push-in and motion than Kling)                                                                                      |
-| Narration           | Seed Audio, preset voice "Arthur"                          | 7 lines       | one line hit a rate limit and was resubmitted                                                                                                        |
-| Music               | ElevenLabs Music v2.5, 65 s instrumental                   | 1             |                                                                                                                                                      |
+First cut 193; re-cut 55 (see below).
+
+| Step                | Model                                                      | Jobs           | Notes                                                                                                                                                |
+| ------------------- | ---------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Character reference | Nano Banana (requested Pro; the service ran Nano Banana 2) | 1              | face from the public-domain engraving                                                                                                                |
+| Keyframe stills     | same                                                       | 7 + 4 retakes  | retakes: beat 4 (ship read as an open boat), beat 5 (flag, comb morions), beat 7 twice (modern coastlines and lettering; replaced by a compass rose) |
+| Shots               | Kling 3.0 standard, silent                                 | 7 + 3 (re-cut) | 6–10 s each                                                                                                                                          |
+| Comparison shot     | Seedance 2.5, 720p                                         | 1              | beat 6; used in the film (better push-in and motion than Kling)                                                                                      |
+| Narration           | Seed Audio, preset voice "Arthur"                          | 7 lines        | one line hit a rate limit and was resubmitted                                                                                                        |
+| Music               | ElevenLabs Music v2.5, 65 s instrumental                   | 1              |                                                                                                                                                      |
+
+## Re-cut, 17 November 2026
+
+The first cut filled long beats by holding the painted still with a slow zoom, then dissolving into the animated shot, which starts from that same picture. Beat 3 showed its still for 9 seconds before the same scene played again: it read as a repeat (editor's review). The re-cut never shows a picture twice:
+
+- Three new, different-angle shots (stills checked as before, no retakes needed): beat 2 a close-up of Elcano at the stern as the narration names him captain; beat 3 the Victoria leaving Tidore alone; beat 4 the crew at the pump with Elcano standing over them.
+- Each long beat now cuts straight from its first shot to its second; no still lead-ins, no dissolves inside a beat.
+- Beats 5 and 7 play their single shot slightly slower (1.3× and 1.2×). Shot 7 is cropped 6% to remove the page edge, so all 8 seconds are usable.
+- `assemble.py` refuses a beat that would need more than a 1.4× slow-down, so the problem can't come back silently.
 
 ## Checks made
 
