@@ -30,3 +30,7 @@ Thumbs.db
 production/*/pilot/**
 !production/*/pilot/*.md
 !production/*/pilot/*.py
+
+# Film working media (large); only the cut description is tracked
+production/*/film/**
+!production/*/film/film.json
