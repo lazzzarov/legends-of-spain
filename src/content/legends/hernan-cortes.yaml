@@ -167,13 +167,46 @@ otherSide:
     ]
 
 video:
-  status: planned
+  # Made with the shared pipeline (production/hernan-cortes/film/). Published once the editor uploads
+  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
+  status: in-production
   description: >-
-    A 60-second film told from several viewpoints — Malintzin, a Tlaxcalan ruler and Cortés — from
-    the landing in 1519 to the retreat to Tlaxcala and the siege of 1521, with the massacres and the
-    epidemic shown plainly.
+    An 82-second AI-generated historical dramatization, “Many Hands”, narrated from the sourced
+    chapter.
+  poster: video-poster
+  captions: media/hernan-cortes/video.en.vtt
+  transcript: >-
+    In July 1520 a battered Spanish force limped into Tlaxcala. Its fate lay with that city's
+    rulers. Hernán Cortés had sailed from Cuba in February 1519, defying the governor who appointed
+    him. He needed interpreters, among them Malintzin, a Nahua woman enslaved as a girl. The
+    Tlaxcalans fought the newcomers hard, then chose an alliance against the Mexica. At Cholula the
+    Spaniards and their allies massacred thousands. In May 1520 Pedro de Alvarado's men massacred
+    the Mexica nobility at a festival. The city rose. The Spaniards and their allies fled
+    Tenochtitlan by night. In Tlaxcala the rulers demanded better terms before feeding them. In 1521
+    Tlaxcalans, Texcocans and others fought for their own aims. Thirteen brigantines closed the
+    lake. Smallpox struck the city. On 13 August, Tenochtitlan fell. It was not one man's
+    achievement. It was won by an Indigenous coalition, by Malintzin's work as interpreter, and by
+    smallpox. Nahua authors later recorded the war from the Mexica side.
+  durationSec: 82
   aiGenerated: true
-  tool: Higgsfield
+  tool: Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)
+
+storyLoops:
+  - chapter: challenge
+    file: media/hernan-cortes/loop-challenge
+    alt: >-
+      Painted animation of a Spanish captain in a flat cap and steel breastplate at the rail of a
+      small sailing ship, with two other ships following past a palm-lined shore.
+  - chapter: odds
+    file: media/hernan-cortes/loop-odds
+    alt: >-
+      Painted animation of an empty temple courtyard strewn with dropped drums, feather fans and
+      marigolds, as smoke drifts over the city and a stepped pyramid beyond.
+  - chapter: moment
+    file: media/hernan-cortes/loop-moment
+    alt: >-
+      Painted animation of small oared sailing boats and many dugout canoes crossing a sunlit lake
+      toward an island city of white stepped pyramids, with an army massed on a causeway.
 
 comic:
   status: draft
@@ -319,6 +352,19 @@ sources:
     notes: Not consulted directly; cited only as further reading. Copies are held in the AGI and the Library of Congress.
 
 media:
+  - id: video-poster
+    file: video-poster.jpg
+    alt: 'Painted frame from the AI-generated film Many Hands'
+    kind: ai-generated
+    title: 'Many Hands (film and story-mode loops)'
+    creator: 'Legends of Spain, made with Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)'
+    date: '2026'
+    license: AI-generated; CC BY-SA 4.0 where rights exist
+    attribution: Legends of Spain. AI-generated historical dramatization, not a likeness.
+    notes: >-
+      Generated from the approved script (production/hernan-cortes/video-script.md) with the shared
+      pipeline; every still checked for anachronisms before animation. Log:
+      production/hernan-cortes/film/README.md.
   - id: portrait
     file: portrait.jpg
     alt: Drawing of Hernán Cortés made in 1529 by Christoph Weiditz

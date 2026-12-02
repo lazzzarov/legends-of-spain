@@ -161,13 +161,47 @@ otherSide:
     [xerez-relacion, rah-pizarro, maccormack-atahualpa, mccaa-smallpox, cook-demographic-collapse]
 
 video:
-  status: planned
+  # Made with the shared pipeline (production/francisco-pizarro/film/). Published once the editor uploads
+  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
+  status: in-production
   description: >-
-    A 60-second film of Cajamarca told from two sides — the Spanish hiding places around the square
-    and Atahualpa’s procession — from the silent book to the ransom room, with the killing shown as a
-    massacre, not a battle.
+    A 78-second AI-generated historical dramatization, “The Square at Cajamarca”, narrated from the
+    sourced chapter.
+  poster: video-poster
+  captions: media/francisco-pizarro/video.en.vtt
+  transcript: >-
+    Late on 16 November 1532, fewer than two hundred Spaniards hid around the great square of
+    Cajamarca. Their leader, Francisco Pizarro, grew up poor and never learned to read. The Crown
+    had named him governor of a land not yet conquered. That land was in crisis. Atahualpa's
+    generals had just defeated his brother Huáscar in a war of succession, and some Andean peoples
+    saw the newcomers as allies. Atahualpa entered on a gilded litter, amid thousands of attendants.
+    A friar handed him a book. When he let it fall, the signal was given. Guns fired and horsemen
+    charged the crowd. Pizarro's secretary wrote that no one raised a weapon, and estimated some two
+    thousand killed. Atahualpa was seized. He delivered a vast ransom, then was tried and executed
+    in July 1533. With Andean allies, Pizarro's forces entered Cuzco. Andean resistance continued.
+    In 1541 followers of his former partner Almagro killed him in Lima.
+  durationSec: 78
   aiGenerated: true
-  tool: Higgsfield
+  tool: Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)
+
+storyLoops:
+  - chapter: odds
+    file: media/francisco-pizarro/loop-odds
+    alt: >-
+      Painted animation of Andean envoys in plain wool mantles and woven headbands speaking with
+      three Spanish riders who have halted on a stone road in a high mountain valley.
+  - chapter: moment
+    file: media/francisco-pizarro/loop-moment
+    alt: >-
+      Painted animation of an empty gilded litter abandoned in a deserted stone square at nightfall,
+      with a gold ear spool, a woven cloth and broken turquoise beads on the ground and a last
+      thread of smoke drifting away.
+  - chapter: legacy
+    file: media/francisco-pizarro/loop-legacy
+    alt: >-
+      Painted animation of Andean warriors in two different styles of mantle walking with upright
+      spears along a narrow street between great fitted-stone Inca walls, a few Spanish riders
+      following behind.
 
 comic:
   status: draft
@@ -292,6 +326,19 @@ sources:
     notes: Not consulted directly; its date and terms are taken from the RAH biography.
 
 media:
+  - id: video-poster
+    file: video-poster.jpg
+    alt: 'Painted frame from the AI-generated film The Square at Cajamarca'
+    kind: ai-generated
+    title: 'The Square at Cajamarca (film and story-mode loops)'
+    creator: 'Legends of Spain, made with Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)'
+    date: '2026'
+    license: AI-generated; CC BY-SA 4.0 where rights exist
+    attribution: Legends of Spain. AI-generated historical dramatization, not a likeness.
+    notes: >-
+      Generated from the approved script (production/francisco-pizarro/video-script.md) with the
+      shared pipeline; every still checked for anachronisms before animation. Log:
+      production/francisco-pizarro/film/README.md.
   - id: portrait
     file: portrait.jpg
     alt: Nineteenth-century oil portrait of Francisco Pizarro in a black plumed hat, by Amable-Paul Coutan

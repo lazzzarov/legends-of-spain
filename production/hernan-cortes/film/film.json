@@ -1,0 +1,74 @@
+{
+  "name": "Hernán Cortés",
+  "title": "Many Hands",
+  "poster": { "beat": 6 },
+  "beats": [
+    {
+      "place": "",
+      "narration": "In July 1520 a battered Spanish force limped into Tlaxcala. Its fate lay with that city's rulers.",
+      "shots": [["1", 8.0]]
+    },
+    {
+      "place": "Cuba · February 1519",
+      "narration": "Hernán Cortés had sailed from Cuba in February 1519, defying the governor who appointed him. He needed interpreters, among them Malintzin, a Nahua woman enslaved as a girl.",
+      "shots": [
+        ["21", 7.0],
+        ["2", 5.5]
+      ]
+    },
+    {
+      "place": "Tlaxcala · September 1519",
+      "narration": "The Tlaxcalans fought the newcomers hard, then chose an alliance against the Mexica.",
+      "shots": [["3", 5.2]]
+    },
+    {
+      "place": "Cholula · October 1519 · Tenochtitlan · May 1520",
+      "narration": "At Cholula the Spaniards and their allies massacred thousands. In May 1520 Pedro de Alvarado's men massacred the Mexica nobility at a festival. The city rose.",
+      "shots": [
+        ["41", 6.0],
+        ["4", 8.0]
+      ]
+    },
+    {
+      "place": "Tenochtitlan · 30 June 1520",
+      "narration": "The Spaniards and their allies fled Tenochtitlan by night. In Tlaxcala the rulers demanded better terms before feeding them.",
+      "shots": [["5", 8.0]]
+    },
+    {
+      "place": "Tenochtitlan · 13 August 1521",
+      "narration": "In 1521 Tlaxcalans, Texcocans and others fought for their own aims. Thirteen brigantines closed the lake. Smallpox struck the city. On 13 August, Tenochtitlan fell.",
+      "shots": [
+        ["61", 8.0],
+        ["6", 8.0]
+      ]
+    },
+    {
+      "place": "",
+      "narration": "It was not one man's achievement. It was won by an Indigenous coalition, by Malintzin's work as interpreter, and by smallpox. Nahua authors later recorded the war from the Mexica side.",
+      "shots": [
+        ["71", 6.0],
+        ["7", 6.0]
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "chapter": "challenge",
+      "shot": "21",
+      "start": 0,
+      "alt": "Painted animation of a Spanish captain in a flat cap and steel breastplate at the rail of a small sailing ship, with two other ships following past a palm-lined shore."
+    },
+    {
+      "chapter": "odds",
+      "shot": "4",
+      "start": 0.5,
+      "alt": "Painted animation of an empty temple courtyard strewn with dropped drums, feather fans and marigolds, as smoke drifts over the city and a stepped pyramid beyond."
+    },
+    {
+      "chapter": "moment",
+      "shot": "6",
+      "start": 0.5,
+      "alt": "Painted animation of small oared sailing boats and many dugout canoes crossing a sunlit lake toward an island city of white stepped pyramids, with an army massed on a causeway."
+    }
+  ]
+}

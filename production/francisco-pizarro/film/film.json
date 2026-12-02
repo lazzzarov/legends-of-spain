@@ -1,0 +1,77 @@
+{
+  "name": "Francisco Pizarro",
+  "title": "The Square at Cajamarca",
+  "poster": { "beat": 4 },
+  "beats": [
+    {
+      "place": "",
+      "narration": "Late on 16 November 1532, fewer than two hundred Spaniards hid around the great square of Cajamarca.",
+      "shots": [["1", 9.0]]
+    },
+    {
+      "place": "Toledo · 26 July 1529",
+      "narration": "Their leader, Francisco Pizarro, grew up poor and never learned to read. The Crown had named him governor of a land not yet conquered.",
+      "shots": [
+        ["21", 6.0],
+        ["2", 6.0]
+      ]
+    },
+    {
+      "place": "The Andes · 1532",
+      "narration": "That land was in crisis. Atahualpa's generals had just defeated his brother Huáscar in a war of succession, and some Andean peoples saw the newcomers as allies.",
+      "shots": [
+        ["31", 7.0],
+        ["3", 7.0]
+      ]
+    },
+    {
+      "place": "Cajamarca · 16 November 1532",
+      "narration": "Atahualpa entered on a gilded litter, amid thousands of attendants. A friar handed him a book. When he let it fall, the signal was given.",
+      "shots": [
+        ["4", 3.8],
+        ["41", 5.0]
+      ]
+    },
+    {
+      "place": "By the account of Pizarro's secretary, Francisco de Xerez",
+      "narration": "Guns fired and horsemen charged the crowd. Pizarro's secretary wrote that no one raised a weapon, and estimated some two thousand killed. Atahualpa was seized.",
+      "shots": [
+        ["5", 7.0],
+        ["51", 7.0]
+      ]
+    },
+    {
+      "place": "Cajamarca · 26 July 1533",
+      "narration": "He delivered a vast ransom, then was tried and executed in July 1533.",
+      "shots": [["6", 7.0]]
+    },
+    {
+      "place": "",
+      "narration": "With Andean allies, Pizarro's forces entered Cuzco. Andean resistance continued. In 1541 followers of his former partner Almagro killed him in Lima.",
+      "shots": [
+        ["7", 7.0],
+        ["71", 7.0]
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "chapter": "odds",
+      "shot": "3",
+      "start": 0,
+      "alt": "Painted animation of Andean envoys in plain wool mantles and woven headbands speaking with three Spanish riders who have halted on a stone road in a high mountain valley."
+    },
+    {
+      "chapter": "moment",
+      "shot": "51",
+      "start": 0,
+      "alt": "Painted animation of an empty gilded litter abandoned in a deserted stone square at nightfall, with a gold ear spool, a woven cloth and broken turquoise beads on the ground and a last thread of smoke drifting away."
+    },
+    {
+      "chapter": "legacy",
+      "shot": "7",
+      "start": 0,
+      "alt": "Painted animation of Andean warriors in two different styles of mantle walking with upright spears along a narrow street between great fitted-stone Inca walls, a few Spanish riders following behind."
+    }
+  ]
+}
