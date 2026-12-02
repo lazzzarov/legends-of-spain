@@ -1,0 +1,71 @@
+{
+  "name": "Antonio de Leyva",
+  "title": "The Winter at Pavia",
+  "poster": { "beat": 6 },
+  "beats": [
+    {
+      "place": "",
+      "narration": "In the winter of 1524 the defenders of Pavia had no food to spare and no money.",
+      "shots": [["1", 8.0]]
+    },
+    {
+      "place": "Pavia, Lombardy · October 1524",
+      "narration": "Francis I of France had crossed the Alps and retaken Milan. In late October he besieged Pavia, expecting a quick surrender.",
+      "shots": [["2", 10.0]]
+    },
+    {
+      "place": "November 1524",
+      "narration": "The garrison repulsed the November assaults. When the French tried to divert the Ticino, rain washed their dams away.",
+      "shots": [["3", 10.0]]
+    },
+    {
+      "place": "Winter 1524–25",
+      "narration": "Unpaid Germans deserted and mutiny threatened. Antonio de Leyva billeted soldiers on the townspeople and melted church silver into coins. The citizens paid much of the cost.",
+      "shots": [
+        ["4", 9.0],
+        ["41", 3.5]
+      ]
+    },
+    {
+      "place": "Park of Mirabello · 24 February 1525",
+      "narration": "In February 1525 an imperial relief army arrived. Before dawn on 24 February it broke through the park walls and attacked.",
+      "shots": [["5", 10.0]]
+    },
+    {
+      "place": "Pavia · 24 February 1525",
+      "narration": "Leyva, ill that day, was carried to the gate in a chair. His sortie of Spanish and German soldiers pinned down the French in the siege lines.",
+      "shots": [
+        ["6", 4.0],
+        ["61", 5.0]
+      ]
+    },
+    {
+      "place": "",
+      "narration": "Within hours the French king was a prisoner. The victory belonged to a multinational imperial army, and the plan was Pescara's. The garrison had held four months.",
+      "shots": [
+        ["7", 8.0],
+        ["71", 6.0, 1.1]
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "chapter": "challenge",
+      "shot": "2",
+      "start": 0.5,
+      "alt": "Painted animation of a large camp of canvas tents and cannon spread across a flat autumn plain, seen over the brick battlements of a city wall."
+    },
+    {
+      "chapter": "odds",
+      "shot": "3",
+      "start": 0.5,
+      "alt": "Painted animation of soldiers and townspeople carrying baskets of earth and timber into a breach in a brick wall in heavy rain, with a flooded river sweeping away a broken wooden dam beyond."
+    },
+    {
+      "chapter": "moment",
+      "shot": "5",
+      "start": 0,
+      "alt": "Painted animation of pikemen and arquebusiers marching through a gap broken in a long brick park wall into a misty wood before dawn."
+    }
+  ]
+}

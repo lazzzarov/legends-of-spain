@@ -147,12 +147,46 @@ otherSide:
   sources: [rah-leiva, acami-pavia, britannica-pavia]
 
 video:
-  status: planned
+  # Made with the shared pipeline (production/antonio-de-leyva/film/). Published once the editor uploads
+  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
+  status: in-production
   description: >-
-    A 60-second dramatisation of the siege of Pavia: the French arrival, church silver melted into
-    siege coins, the failed diversion of the Ticino, and the garrison’s sortie on 24 February 1525.
+    A 72-second AI-generated historical dramatization, “The Winter at Pavia”, narrated from the
+    sourced chapter.
+  poster: video-poster
+  captions: media/antonio-de-leyva/video.en.vtt
+  transcript: >-
+    In the winter of 1524 the defenders of Pavia had no food to spare and no money. Francis I of
+    France had crossed the Alps and retaken Milan. In late October he besieged Pavia, expecting a
+    quick surrender. The garrison repulsed the November assaults. When the French tried to divert
+    the Ticino, rain washed their dams away. Unpaid Germans deserted and mutiny threatened. Antonio
+    de Leyva billeted soldiers on the townspeople and melted church silver into coins. The citizens
+    paid much of the cost. In February 1525 an imperial relief army arrived. Before dawn on 24
+    February it broke through the park walls and attacked. Leyva, ill that day, was carried to the
+    gate in a chair. His sortie of Spanish and German soldiers pinned down the French in the siege
+    lines. Within hours the French king was a prisoner. The victory belonged to a multinational
+    imperial army, and the plan was Pescara's. The garrison had held four months.
+  durationSec: 72
   aiGenerated: true
-  tool: Higgsfield
+  tool: Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)
+
+storyLoops:
+  - chapter: challenge
+    file: media/antonio-de-leyva/loop-challenge
+    alt: >-
+      Painted animation of a large camp of canvas tents and cannon spread across a flat autumn
+      plain, seen over the brick battlements of a city wall.
+  - chapter: odds
+    file: media/antonio-de-leyva/loop-odds
+    alt: >-
+      Painted animation of soldiers and townspeople carrying baskets of earth and timber into a
+      breach in a brick wall in heavy rain, with a flooded river sweeping away a broken wooden dam
+      beyond.
+  - chapter: moment
+    file: media/antonio-de-leyva/loop-moment
+    alt: >-
+      Painted animation of pikemen and arquebusiers marching through a gap broken in a long brick
+      park wall into a misty wood before dawn.
 
 comic:
   status: draft
@@ -246,6 +280,19 @@ sources:
       lost; Habsburg 1,000 of 23,000), hence the disputed range.
 
 media:
+  - id: video-poster
+    file: video-poster.jpg
+    alt: 'Painted frame from the AI-generated film The Winter at Pavia'
+    kind: ai-generated
+    title: 'The Winter at Pavia (film and story-mode loops)'
+    creator: 'Legends of Spain, made with Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)'
+    date: '2026'
+    license: AI-generated; CC BY-SA 4.0 where rights exist
+    attribution: Legends of Spain. AI-generated historical dramatization, not a likeness.
+    notes: >-
+      Generated from the approved script (production/antonio-de-leyva/video-script.md) with the
+      shared pipeline; every still checked for anachronisms before animation. Log:
+      production/antonio-de-leyva/film/README.md.
   - id: portrait
     file: portrait.jpg
     alt: Engraved bust portrait of Antonio de Leyva in armour, within an ornamental frame
