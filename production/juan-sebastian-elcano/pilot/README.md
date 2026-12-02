@@ -48,4 +48,4 @@ The first cut filled long beats by holding the painted still with a slow zoom, t
 ## Not done yet
 
 - The voice was chosen without listening (no audio playback here). If "Arthur" doesn't suit, the seven lines cost about 2 credits to redo with another voice.
-- YouTube upload (editor).
+- YouTube upload (editor). Film approved 2 December 2026; title, description, chapters and settings are in `youtube.md`.
