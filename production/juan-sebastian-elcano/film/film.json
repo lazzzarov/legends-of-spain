@@ -8,68 +8,111 @@
     {
       "place": "",
       "narration": "In 1521, an expedition sent west to reach the Spice Islands was falling apart.",
-      "shots": [["1", 6.0]]
+      "shots": [
+        [
+          "1",
+          6
+        ]
+      ]
     },
     {
       "place": "Mactan · April 1521",
       "narration": "Its commander, Ferdinand Magellan, had been killed on Mactan. After a run of command changes, a ship's master named Juan Sebastián Elcano was captain of the Victoria.",
       "shots": [
-        ["2", 9.0],
-        ["21", 7.0]
+        [
+          "2",
+          9
+        ],
+        [
+          "21",
+          7
+        ]
       ]
     },
     {
       "place": "Tidore, Moluccas · December 1521",
       "narration": "At Tidore the other ship was leaking. The Victoria would go home alone: west, by the Portuguese route, without calling at any port. Sixty men went aboard.",
       "shots": [
-        ["3", 8.0],
-        ["31", 10.0]
+        [
+          "3",
+          8
+        ],
+        [
+          "31",
+          10
+        ]
       ]
     },
     {
       "place": "Cape of Good Hope · 1522",
       "narration": "For about nine weeks, gales held her off the Cape of Good Hope. Scurvy spread and the ship leaked. The crew begged him to put in at Mozambique. He refused.",
       "shots": [
-        ["4", 9.0],
-        ["41", 7.0]
+        [
+          "4",
+          9
+        ],
+        [
+          "41",
+          7
+        ]
       ]
     },
     {
       "place": "Cape Verde · July 1522",
       "narration": "Starving, they stopped at Portuguese Cape Verde, and found their calendar a day behind. When the Portuguese seized the boat's crew, Elcano cut the cable and left them.",
-      "shots": [["5", 10.0]]
+      "shots": [
+        [
+          "5",
+          10
+        ]
+      ]
     },
     {
       "place": "Sanlúcar de Barrameda · 6 September 1522",
       "narration": "On 6 September 1522 the Victoria reached Sanlúcar. Eighteen men came home.",
-      "shots": [["6-seedance", 9.0]]
+      "shots": [
+        [
+          "6-seedance",
+          9
+        ]
+      ]
     },
     {
       "place": "",
       "narration": "Magellan planned the voyage and died on it. Elcano finished it. They had sailed right round the world.",
-      "shots": [["7", 8.0, 1.06]]
+      "shots": [
+        [
+          "7",
+          8,
+          1.06
+        ]
+      ]
     }
   ],
   "loops": [
     {
       "chapter": "challenge",
       "shot": "3",
-      "start": 0.5
+      "start": 0.5,
+      "alt": "Painted animation of a bearded mariner studying a chart on a ship's deck off a green volcanic island while a boat brings sacks of cloves"
     },
     {
       "chapter": "odds",
       "shot": "4",
-      "start": 0.5
+      "start": 0.5,
+      "alt": "Painted animation of a small three-masted ship pitching in a grey gale off a rocky cape"
     },
     {
       "chapter": "moment",
       "shot": "6-seedance",
-      "start": 1
+      "start": 1,
+      "alt": "Painted animation of a battered ship with patched sails gliding into a river mouth at dawn, a few men at the rail"
     },
     {
       "chapter": "legacy",
       "shot": "7",
-      "start": 0
+      "start": 0,
+      "alt": "Animated ink drawing of a small ship sailing in a circle round a compass rose on old parchment"
     }
   ]
 }
