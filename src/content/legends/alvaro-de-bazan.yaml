@@ -149,12 +149,36 @@ otherSide:
   sources: [rah-bazan, rgm-gonzalez-molina]
 
 video:
-  status: planned
+  # Made with the shared pipeline (production/alvaro-de-bazan/film/). Published once the editor uploads
+  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
+  status: in-production
   description: >-
-    A 60-second dramatisation of the Azores campaign: the battle off São Miguel in 1582, the
-    purpose-built landing barges, and the dawn assault on Terceira in 1583.
+    A 77-second AI-generated historical dramatization, “From the Sea”, narrated from the sourced
+    chapter.
+  poster: video-poster
+  captions: media/alvaro-de-bazan/video.en.vtt
+  transcript: >-
+    On 26 July 1582, off the Azores, Álvaro de Bazán faced a French fleet larger than his own. His
+    reinforcements were still at sea. Philip II had sent him to the islands, the last stronghold of
+    the Portuguese claimant Dom António. After some five hours of gunfire and boarding, the French
+    flagship surrendered. The victory ended in mass executions. France and Spain were not formally
+    at war, so the French prisoners were treated as pirates, as the king had ordered. Bazán carried
+    the order out. The next year he came back with galleys and purpose-built landing barges,
+    flat-bottomed, with bows that dropped into ramps. On 26 July 1583 Spanish, German and Italian
+    troops stormed the beach of las Molas, on Terceira, and entered Angra the next day. Within weeks
+    the islands had surrendered. Fleet, troops and landing craft had struck as a single blow, and
+    his galleys ran on forced labour. Bazán died of typhus in Lisbon in 1588.
+  durationSec: 77
   aiGenerated: true
-  tool: Higgsfield
+  tool: Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)
+
+storyLoops:
+  - chapter: moment
+    file: media/alvaro-de-bazan/loop-moment
+    alt: >-
+      Painted animation of soldiers in morions and breastplates crowded in a flat-bottomed wooden
+      barge whose ramp bow rests in the surf of a black volcanic beach, with oared galleys and a
+      second barge behind them at dawn.
 
 comic:
   status: draft
@@ -266,6 +290,19 @@ sources:
     notes: Cites the decree of 26 November 1948 making the palace the seat of the Archivo General de la Marina, and the 1949 founding decree of the Archivo-Museo.
 
 media:
+  - id: video-poster
+    file: video-poster.jpg
+    alt: 'Painted frame from the AI-generated film From the Sea'
+    kind: ai-generated
+    title: 'From the Sea (film and story-mode loops)'
+    creator: 'Legends of Spain, made with Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)'
+    date: '2026'
+    license: AI-generated; CC BY-SA 4.0 where rights exist
+    attribution: Legends of Spain. AI-generated historical dramatization, not a likeness.
+    notes: >-
+      Generated from the approved script (production/alvaro-de-bazan/video-script.md) with the
+      shared pipeline; every still checked for anachronisms before animation. Log:
+      production/alvaro-de-bazan/film/README.md.
   - id: portrait
     file: portrait.jpg
     alt: Engraved half-length portrait of Álvaro de Bazán in armour
