@@ -116,7 +116,7 @@ P0 = must, P1 = should, P2 = nice to have.
 - [x] 10.1 Higgsfield terms checked (no ownership claimed, commercial use allowed, disclosure required); character reference; narrator voice "Arthur" (chosen unheard, cheap to swap) · P0
 - [x] 10.2 Elcano pilot film: 84 s, 248 credits including a re-cut that removed repeated footage; approved by the editor 2026-12-02; upload kit in `production/juan-sebastian-elcano/pilot/youtube.md` (log: `production/juan-sebastian-elcano/pilot/README.md`); YouTube upload by the editor still to do · P0
 - [ ] 10.3 Site integration: story-mode loops on four Elcano chapters ✓, captions and transcript in place ✓, poster in credits ✓; full film waits for the YouTube id · P0
-- [ ] 10.4 Decide the batch from the pilot's cost; produce the remaining films · P1
+- [ ] 10.4 Remaining films (shared tool `production/tools/film.py`, playbook `production/FILM_PIPELINE.md`): 11 of 13 made and wired in (Cortés, Leyva, Pizarro, Sarmiento, Orellana, Legazpi, Bazán, Sahagún, Bobadilla, Fadrique, Lezo; about 170–215 credits each); Balmis and Espoz y Mina wait for credits; all 12 films await the editor's YouTube upload · P1
 - [ ] 10.5 Performance budget for loops in CI (Lighthouse) · P1
 
 ## Later — optional (only if approved)

@@ -146,13 +146,49 @@ otherSide:
   sources: [rah-lezo, rah-eslava]
 
 video:
-  status: planned
+  # Made with the shared pipeline (production/blas-de-lezo/film/). Published once the editor uploads
+  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
+  status: in-production
   description: >-
-    A 60-second dramatization: Vernon’s fleet off Cartagena, the fall of Bocachica, the failed night
-    assault on San Felipe de Barajas, and the British withdrawal — with credit shared among the
-    defenders.
+    A 79-second AI-generated historical dramatization, “The City That Would Not Fall”, narrated from
+    the sourced chapter.
+  poster: video-poster
+  captions: media/blas-de-lezo/video.en.vtt
+  transcript: >-
+    On 15 March 1741 the walls of Cartagena de Indias sighted Admiral Edward Vernon’s British fleet:
+    well over a hundred sail. Against it the port had six Spanish warships under Blas de Lezo, a few
+    thousand regulars and militiamen, and a chain of forts. The forts at Bocachica held for more
+    than two weeks. Then Spanish ships were sunk to block the channel, the British broke through,
+    and Vernon sent news of victory home. Lezo did not command alone. Viceroy Sebastián de Eslava
+    held supreme command, and the two quarrelled throughout. Engineers, regular troops, militia,
+    pardo companies and Indigenous soldiers manned the walls. On 20 April the British assault on San
+    Felipe de Barajas failed. The ladders were too short for the walls. Disease was killing the
+    attackers in thousands. On 20 May the British sailed away. Lezo died in Cartagena on 7 September
+    1741. The victory was collective, and time, in a fever-ridden climate, was the defenders’ best
+    weapon.
+  durationSec: 79
   aiGenerated: true
-  tool: Higgsfield
+  tool: Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)
+
+storyLoops:
+  - chapter: odds
+    file: media/blas-de-lezo/loop-odds
+    alt: >-
+      Painted animation of a Spanish sentry in a white coat and tricorn, seen from behind on a stone
+      bastion between two bronze cannons, watching a great fleet of sailing ships fill the sea
+      beyond the palms on a bright morning.
+  - chapter: moment
+    file: media/blas-de-lezo/loop-moment
+    alt: >-
+      Painted animation of wooden scaling ladders leaning against the steep sloping stone wall of a
+      fortress in grey dawn mist, each ending far below the parapet, with small dark figures of
+      soldiers in tricorns on the slope behind.
+  - chapter: legacy
+    file: media/blas-de-lezo/loop-legacy
+    alt: >-
+      Painted animation of five defenders seen from behind on an empty stone rampart at dusk, a
+      regular soldier, a militiaman in a straw hat, a soldier in a blue coat, an Indigenous soldier
+      and an officer, looking out together over a calm bay towards the city.
 
 comic:
   status: draft
@@ -265,6 +301,19 @@ sources:
     notes: Silver medal reading “THE SPANISH PRIDE PULLD DOWN BY ADMIRAL VERNON” and “TRUE BRITISH HEROES TOOK CARTHAGENA”.
 
 media:
+  - id: video-poster
+    file: video-poster.jpg
+    alt: 'Painted frame from the AI-generated film The City That Would Not Fall'
+    kind: ai-generated
+    title: 'The City That Would Not Fall (film and story-mode loops)'
+    creator: 'Legends of Spain, made with Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)'
+    date: '2026'
+    license: AI-generated; CC BY-SA 4.0 where rights exist
+    attribution: Legends of Spain. AI-generated historical dramatization, not a likeness.
+    notes: >-
+      Generated from the approved script (production/blas-de-lezo/video-script.md) with the shared
+      pipeline; every still checked for anachronisms before animation. Log:
+      production/blas-de-lezo/film/README.md.
   - id: portrait
     file: portrait.jpg
     alt: Portrait of Blas de Lezo in naval uniform, Museo Naval, Madrid

@@ -1,0 +1,115 @@
+{
+  "name": "Blas de Lezo",
+  "title": "The City That Would Not Fall",
+  "poster": {
+    "beat": 4
+  },
+  "beats": [
+    {
+      "place": "",
+      "narration": "On 15 March 1741 the walls of Cartagena de Indias sighted Admiral Edward Vernon’s British fleet: well over a hundred sail.",
+      "shots": [
+        [
+          "1",
+          7.0
+        ],
+        [
+          "11",
+          5.0
+        ]
+      ]
+    },
+    {
+      "place": "Cartagena de Indias · March 1741",
+      "narration": "Against it the port had six Spanish warships under Blas de Lezo, a few thousand regulars and militiamen, and a chain of forts.",
+      "shots": [
+        [
+          "2",
+          7.0
+        ]
+      ]
+    },
+    {
+      "place": "Bocachica",
+      "narration": "The forts at Bocachica held for more than two weeks. Then Spanish ships were sunk to block the channel, the British broke through, and Vernon sent news of victory home.",
+      "shots": [
+        [
+          "3",
+          7.0
+        ],
+        [
+          "31",
+          5.0
+        ]
+      ]
+    },
+    {
+      "place": "Viceroy Sebastián de Eslava",
+      "narration": "Lezo did not command alone. Viceroy Sebastián de Eslava held supreme command, and the two quarrelled throughout. Engineers, regular troops, militia, pardo companies and Indigenous soldiers manned the walls.",
+      "shots": [
+        [
+          "4",
+          9.0
+        ],
+        [
+          "41",
+          8.0
+        ]
+      ]
+    },
+    {
+      "place": "San Felipe de Barajas · 20 April 1741",
+      "narration": "On 20 April the British assault on San Felipe de Barajas failed. The ladders were too short for the walls.",
+      "shots": [
+        [
+          "5",
+          7.0
+        ],
+        [
+          "51",
+          5.0
+        ]
+      ]
+    },
+    {
+      "place": "20 May 1741",
+      "narration": "Disease was killing the attackers in thousands. On 20 May the British sailed away.",
+      "shots": [
+        [
+          "6",
+          7.0
+        ]
+      ]
+    },
+    {
+      "place": "",
+      "narration": "Lezo died in Cartagena on 7 September 1741. The victory was collective, and time, in a fever-ridden climate, was the defenders’ best weapon.",
+      "shots": [
+        [
+          "7",
+          10.0
+        ]
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "chapter": "odds",
+      "shot": "1",
+      "start": 0,
+      "alt": "Painted animation of a Spanish sentry in a white coat and tricorn, seen from behind on a stone bastion between two bronze cannons, watching a great fleet of sailing ships fill the sea beyond the palms on a bright morning."
+    },
+    {
+      "chapter": "moment",
+      "shot": "5",
+      "start": 0,
+      "alt": "Painted animation of wooden scaling ladders leaning against the steep sloping stone wall of a fortress in grey dawn mist, each ending far below the parapet, with small dark figures of soldiers in tricorns on the slope behind."
+    },
+    {
+      "chapter": "legacy",
+      "shot": "7",
+      "start": 0.5,
+      "alt": "Painted animation of five defenders seen from behind on an empty stone rampart at dusk, a regular soldier, a militiaman in a straw hat, a soldier in a blue coat, an Indigenous soldier and an officer, looking out together over a calm bay towards the city."
+    }
+  ]
+}
