@@ -1,0 +1,74 @@
+{
+  "name": "Francisco de Sarmiento",
+  "title": "The Offer at Castelnuovo",
+  "poster": { "beat": 1 },
+  "beats": [
+    {
+      "place": "",
+      "narration": "On 23 July 1539 a letter reached the Spanish garrison of Castelnuovo: leave with banners flying, and every soldier gets twenty ducats.",
+      "shots": [
+        ["1", 6.0],
+        ["11", 4.2]
+      ]
+    },
+    {
+      "place": "Castelnuovo, Bay of Kotor · 1538",
+      "narration": "The town, on the Bay of Kotor, was taken from the Ottomans in 1538. Francisco de Sarmiento's tercio was left to hold it.",
+      "shots": [
+        ["2", 5.0],
+        ["21", 6.0]
+      ]
+    },
+    {
+      "place": "July 1539",
+      "narration": "Hearing that Barbarossa was coming, he sent to Italy for help. No relief was planned. In mid-July the Ottoman fleet and army arrived.",
+      "shots": [["3", 10.0]]
+    },
+    {
+      "place": "23 July 1539 · As sworn by two survivors",
+      "narration": "Sarmiento put the offer to his captains, and they to their officers. Two survivors later swore to the answer: they would rather die.",
+      "shots": [["4", 10.0]]
+    },
+    {
+      "place": "July–August 1539",
+      "narration": "For a fortnight the guns pounded the town. The defenders beat back assault after assault.",
+      "shots": [["5", 8.0]]
+    },
+    {
+      "place": "7 August 1539 · According to Alcaraz and Tapia",
+      "narration": "By 7 August the defences had given way. According to the two survivors, Sarmiento, wounded and on horseback, refused a rope into the lower castle and rode at the janissaries.",
+      "shots": [
+        ["61", 5.0],
+        ["6", 8.0]
+      ]
+    },
+    {
+      "place": "",
+      "narration": "Most of the garrison died. Hundreds were taken captive, with women, children and merchants. The refusal was a council's answer, not one man's.",
+      "shots": [
+        ["7", 6.0],
+        ["71", 6.0]
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "chapter": "odds",
+      "shot": "21",
+      "start": 0,
+      "alt": "Painted animation of ragged soldiers shovelling earth and carrying baskets to patch an old town wall, watched from behind by their commander while townspeople look on from a doorway."
+    },
+    {
+      "chapter": "moment",
+      "shot": "6",
+      "start": 0,
+      "alt": "Painted animation, seen from behind, of a wounded horseman in a breastplate leaving a rope hanging on a castle wall and riding into dust and smoke, with faint ranks of soldiers in the haze."
+    },
+    {
+      "chapter": "legacy",
+      "shot": "7",
+      "start": 0,
+      "alt": "Painted animation of two plain soldiers with raised hands swearing an oath before a notary writing at a table and a listening magistrate, in a whitewashed room."
+    }
+  ]
+}

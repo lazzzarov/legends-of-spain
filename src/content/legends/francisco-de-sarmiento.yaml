@@ -156,12 +156,46 @@ otherSide:
   sources: [rah-sarmiento, gonzalez-castrillo-2013, floristan-2023]
 
 video:
-  status: planned
+  # Made with the shared pipeline (production/francisco-de-sarmiento/film/). Published once the editor uploads
+  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
+  status: in-production
   description: >-
-    A 60-second dramatisation of the siege of Castelnuovo: the arrival of Barbarossa’s fleet, the
-    refused offer of 23 July, the bombardment of the upper castle and the last stand of 7 August.
+    A 70-second AI-generated historical dramatization, “The Offer at Castelnuovo”, narrated from the
+    sourced chapter.
+  poster: video-poster
+  captions: media/francisco-de-sarmiento/video.en.vtt
+  transcript: >-
+    On 23 July 1539 a letter reached the Spanish garrison of Castelnuovo: leave with banners flying,
+    and every soldier gets twenty ducats. The town, on the Bay of Kotor, was taken from the Ottomans
+    in 1538. Francisco de Sarmiento's tercio was left to hold it. Hearing that Barbarossa was
+    coming, he sent to Italy for help. No relief was planned. In mid-July the Ottoman fleet and army
+    arrived. Sarmiento put the offer to his captains, and they to their officers. Two survivors
+    later swore to the answer: they would rather die. For a fortnight the guns pounded the town. The
+    defenders beat back assault after assault. By 7 August the defences had given way. According to
+    the two survivors, Sarmiento, wounded and on horseback, refused a rope into the lower castle and
+    rode at the janissaries. Most of the garrison died. Hundreds were taken captive, with women,
+    children and merchants. The refusal was a council's answer, not one man's.
+  durationSec: 70
   aiGenerated: true
-  tool: Higgsfield
+  tool: Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)
+
+storyLoops:
+  - chapter: odds
+    file: media/francisco-de-sarmiento/loop-odds
+    alt: >-
+      Painted animation of ragged soldiers shovelling earth and carrying baskets to patch an old
+      town wall, watched from behind by their commander while townspeople look on from a doorway.
+  - chapter: moment
+    file: media/francisco-de-sarmiento/loop-moment
+    alt: >-
+      Painted animation, seen from behind, of a wounded horseman in a breastplate leaving a rope
+      hanging on a castle wall and riding into dust and smoke, with faint ranks of soldiers in the
+      haze.
+  - chapter: legacy
+    file: media/francisco-de-sarmiento/loop-legacy
+    alt: >-
+      Painted animation of two plain soldiers with raised hands swearing an oath before a notary
+      writing at a table and a listening magistrate, in a whitewashed room.
 
 comic:
   status: draft
@@ -278,6 +312,19 @@ sources:
       survivors and Charles V’s ransom efforts.
 
 media:
+  - id: video-poster
+    file: video-poster.jpg
+    alt: 'Painted frame from the AI-generated film The Offer at Castelnuovo'
+    kind: ai-generated
+    title: 'The Offer at Castelnuovo (film and story-mode loops)'
+    creator: 'Legends of Spain, made with Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)'
+    date: '2026'
+    license: AI-generated; CC BY-SA 4.0 where rights exist
+    attribution: Legends of Spain. AI-generated historical dramatization, not a likeness.
+    notes: >-
+      Generated from the approved script (production/francisco-de-sarmiento/video-script.md) with
+      the shared pipeline; every still checked for anachronisms before animation. Log:
+      production/francisco-de-sarmiento/film/README.md.
   - id: portrait
     alt: No known portrait of Francisco de Sarmiento. A labelled placeholder is shown instead.
     kind: historical
