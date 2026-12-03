@@ -1,0 +1,62 @@
+{
+  "name": "Fadrique de Toledo",
+  "title": "Two Crowns, One Fleet",
+  "poster": { "beat": 3 },
+  "beats": [
+    {
+      "place": "",
+      "narration": "In May 1624 the Dutch West India Company seized Salvador, capital of Portuguese Brazil, in less than a day.",
+      "shots": [["1", 6.0], ["11", 6.0, 1.08]]
+    },
+    {
+      "place": "Castile and Portugal · one king",
+      "narration": "Portugal and Castile then shared a king, but Portugal kept its own laws. Together they raised an armada of Castilian, Portuguese and Neapolitan forces.",
+      "shots": [["2", 6.0], ["21", 7.0]]
+    },
+    {
+      "place": "Cádiz · 14 January 1625",
+      "narration": "Fadrique de Toledo sailed from Cádiz on 14 January 1625 and joined the Portuguese squadron of Manuel de Meneses at Cape Verde.",
+      "shots": [["30", 7.0], ["3", 7.0]]
+    },
+    {
+      "place": "Bay of All Saints · 29 March 1625",
+      "narration": "After 74 days at sea the fleet entered the Bay of All Saints on 29 March and besieged the Dutch garrison.",
+      "shots": [["4", 8.0]]
+    },
+    {
+      "place": "Salvador · 1 May 1625",
+      "narration": "On 30 April the defenders surrendered. The next day Fadrique’s forces entered Salvador.",
+      "shots": [["5", 5.4]]
+    },
+    {
+      "place": "Bahia · a sugar colony",
+      "narration": "Bahia was a sugar colony worked by enslaved Africans; during the occupation many fled the plantations to seek freedom. Portuguese commanders felt Spanish command had reduced their share of the credit.",
+      "shots": [["6", 8.0], ["61", 7.0]]
+    },
+    {
+      "place": "",
+      "narration": "It was a joint Iberian victory, not a purely Spanish one. In 1634 Fadrique refused to lead a poorly prepared expedition, was stripped of his honours, and died that December.",
+      "shots": [["70", 7.0], ["7", 4.6]]
+    }
+  ],
+  "loops": [
+    {
+      "chapter": "challenge",
+      "shot": "6",
+      "start": 0,
+      "alt": "Painted animation of an early seventeenth-century sugar mill among cane fields at dusk, where African men and women cut cane, drive oxen at the roller mill and tend copper kettles while two figures stand at the field's edge looking toward wooded hills."
+    },
+    {
+      "chapter": "odds",
+      "shot": "30",
+      "start": 0,
+      "alt": "Painted animation of a long line of galleons under full sail leaving a low whitewashed walled city on a narrow spit of land for the open sea on a clear winter morning."
+    },
+    {
+      "chapter": "moment",
+      "shot": "4",
+      "start": 0.5,
+      "alt": "Painted animation of a great fleet of sailing ships standing into a broad bay under towering clouds, towards a small whitewashed town with a church on a green bluff and low shore batteries below it."
+    }
+  ]
+}

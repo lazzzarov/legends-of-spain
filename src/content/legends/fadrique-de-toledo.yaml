@@ -140,12 +140,48 @@ otherSide:
   sources: [schwartz-review-2024, iglesias-magalhaes-2010]
 
 video:
-  status: planned
+  # Made with the shared pipeline (production/fadrique-de-toledo/film/). Published once the editor uploads
+  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
+  status: in-production
   description: >-
-    A 60-second dramatization: Salvador falls in a day, a combined Castilian–Portuguese armada crosses
-    the Atlantic, and the Dutch garrison surrenders on 30 April 1625.
+    An 81-second AI-generated historical dramatization, “Two Crowns, One Fleet”, narrated from the
+    sourced chapter.
+  poster: video-poster
+  captions: media/fadrique-de-toledo/video.en.vtt
+  transcript: >-
+    In May 1624 the Dutch West India Company seized Salvador, capital of Portuguese Brazil, in less
+    than a day. Portugal and Castile then shared a king, but Portugal kept its own laws. Together
+    they raised an armada of Castilian, Portuguese and Neapolitan forces. Fadrique de Toledo sailed
+    from Cádiz on 14 January 1625 and joined the Portuguese squadron of Manuel de Meneses at Cape
+    Verde. After 74 days at sea the fleet entered the Bay of All Saints on 29 March and besieged the
+    Dutch garrison. On 30 April the defenders surrendered. The next day Fadrique’s forces entered
+    Salvador. Bahia was a sugar colony worked by enslaved Africans; during the occupation many fled
+    the plantations to seek freedom. Portuguese commanders felt Spanish command had reduced their
+    share of the credit. It was a joint Iberian victory, not a purely Spanish one. In 1634 Fadrique
+    refused to lead a poorly prepared expedition, was stripped of his honours, and died that
+    December.
+  durationSec: 81
   aiGenerated: true
-  tool: Higgsfield
+  tool: Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)
+
+storyLoops:
+  - chapter: challenge
+    file: media/fadrique-de-toledo/loop-challenge
+    alt: >-
+      Painted animation of an early seventeenth-century sugar mill among cane fields at dusk, where
+      African men and women cut cane, drive oxen at the roller mill and tend copper kettles while
+      two figures stand at the field's edge looking toward wooded hills.
+  - chapter: odds
+    file: media/fadrique-de-toledo/loop-odds
+    alt: >-
+      Painted animation of a long line of galleons under full sail leaving a low whitewashed walled
+      city on a narrow spit of land for the open sea on a clear winter morning.
+  - chapter: moment
+    file: media/fadrique-de-toledo/loop-moment
+    alt: >-
+      Painted animation of a great fleet of sailing ships standing into a broad bay under towering
+      clouds, towards a small whitewashed town with a church on a green bluff and low shore
+      batteries below it.
 
 comic:
   status: draft
@@ -261,6 +297,19 @@ sources:
       page.
 
 media:
+  - id: video-poster
+    file: video-poster.jpg
+    alt: 'Painted frame from the AI-generated film Two Crowns, One Fleet'
+    kind: ai-generated
+    title: 'Two Crowns, One Fleet (film and story-mode loops)'
+    creator: 'Legends of Spain, made with Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)'
+    date: '2026'
+    license: AI-generated; CC BY-SA 4.0 where rights exist
+    attribution: Legends of Spain. AI-generated historical dramatization, not a likeness.
+    notes: >-
+      Generated from the approved script (production/fadrique-de-toledo/video-script.md) with the
+      shared pipeline; every still checked for anachronisms before animation. Log:
+      production/fadrique-de-toledo/film/README.md.
   - id: portrait
     file: portrait.jpg
     alt: Fadrique de Toledo, detail from Juan Bautista Maíno’s painting The Recapture of Bahía de Todos los Santos
