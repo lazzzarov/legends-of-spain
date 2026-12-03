@@ -1,0 +1,113 @@
+{
+  "name": "Francisco de Orellana",
+  "title": "The River Will Not Let Us Go",
+  "poster": {
+    "beat": 6
+  },
+  "beats": [
+    {
+      "place": "",
+      "narration": "In 1541, a Spanish expedition searching for the Land of Cinnamon was starving east of the Andes.",
+      "shots": [
+        [
+          "1",
+          9.0
+        ]
+      ]
+    },
+    {
+      "place": "Coca river · 26 December 1541",
+      "narration": "On 26 December, Francisco de Orellana took a small brigantine and canoes downstream to look for food, meaning to come back. Their friar counted fifty-seven men.",
+      "shots": [
+        [
+          "2",
+          8.0
+        ],
+        [
+          "21",
+          7.0
+        ]
+      ]
+    },
+    {
+      "place": "Early 1542",
+      "narration": "The swollen current carried them on. For two hundred leagues they found no food and boiled leather to eat. Rowing back was impossible, so they agreed to go on.",
+      "shots": [
+        [
+          "3",
+          6.0
+        ],
+        [
+          "31",
+          6.0
+        ]
+      ]
+    },
+    {
+      "place": "Lands of Aparia · 1542",
+      "narration": "In the lands of the chief Aparia, they forged nails and built a second, sturdier brigantine.",
+      "shots": [
+        [
+          "4",
+          9.5
+        ]
+      ]
+    },
+    {
+      "place": "The river had owners",
+      "narration": "The river had owners. Its peoples met them with gifts and food in some places and war in others. Starving, the Spaniards seized villages for food.",
+      "shots": [
+        [
+          "5",
+          10.0
+        ]
+      ]
+    },
+    {
+      "place": "The Atlantic · 26 August 1542",
+      "narration": "On 26 August 1542 the two boats left the river mouth for the Atlantic. Eleven men had died.",
+      "shots": [
+        [
+          "6",
+          9.0
+        ]
+      ]
+    },
+    {
+      "place": "",
+      "narration": "Orellana did not discover the river. Millions of Indigenous people already lived along it. His party made the first recorded European journey down most of its length.",
+      "shots": [
+        [
+          "71",
+          6.0,
+          1.15
+        ],
+        [
+          "7",
+          6.0,
+          1.05
+        ]
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "chapter": "challenge",
+      "shot": "1",
+      "start": 0.5,
+      "alt": "Painted animation of a rainy riverside camp where gaunt Spaniards, Andean porters and African men sit around smoking fires under palm-leaf shelters beside the wooden ribs of a half-built boat."
+    },
+    {
+      "chapter": "odds",
+      "shot": "31",
+      "start": 0,
+      "alt": "Painted animation of five hollow-cheeked men crouched in an open boat around a steaming clay pot over a small fire, with old leather belts and a shoe sole on the planks beside it."
+    },
+    {
+      "chapter": "moment",
+      "shot": "4",
+      "start": 0.5,
+      "alt": "Painted animation of two Spaniards working a bellows and hammering nails at a clay forge at dusk beside an unfinished wooden boat, while villagers watch from beside large thatched houses."
+    }
+  ]
+}

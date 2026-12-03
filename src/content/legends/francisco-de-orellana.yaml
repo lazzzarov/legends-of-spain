@@ -157,12 +157,47 @@ otherSide:
     ]
 
 video:
-  status: planned
+  # Made with the shared pipeline (production/francisco-de-orellana/film/). Published once the editor uploads
+  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
+  status: in-production
   description: >-
-    A 60-second dramatization: the starving camp on the Coca, the boat party that cannot return,
-    the second brigantine built at Aparia, and the first sight of the open Atlantic.
+    A 69-second AI-generated historical dramatization, “The River Will Not Let Us Go”, narrated from
+    the sourced chapter.
+  poster: video-poster
+  captions: media/francisco-de-orellana/video.en.vtt
+  transcript: >-
+    In 1541, a Spanish expedition searching for the Land of Cinnamon was starving east of the Andes.
+    On 26 December, Francisco de Orellana took a small brigantine and canoes downstream to look for
+    food, meaning to come back. Their friar counted fifty-seven men. The swollen current carried
+    them on. For two hundred leagues they found no food and boiled leather to eat. Rowing back was
+    impossible, so they agreed to go on. In the lands of the chief Aparia, they forged nails and
+    built a second, sturdier brigantine. The river had owners. Its peoples met them with gifts and
+    food in some places and war in others. Starving, the Spaniards seized villages for food. On 26
+    August 1542 the two boats left the river mouth for the Atlantic. Eleven men had died. Orellana
+    did not discover the river. Millions of Indigenous people already lived along it. His party made
+    the first recorded European journey down most of its length.
+  durationSec: 69
   aiGenerated: true
-  tool: Higgsfield
+  tool: Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)
+
+storyLoops:
+  - chapter: challenge
+    file: media/francisco-de-orellana/loop-challenge
+    alt: >-
+      Painted animation of a rainy riverside camp where gaunt Spaniards, Andean porters and African
+      men sit around smoking fires under palm-leaf shelters beside the wooden ribs of a half-built
+      boat.
+  - chapter: odds
+    file: media/francisco-de-orellana/loop-odds
+    alt: >-
+      Painted animation of five hollow-cheeked men crouched in an open boat around a steaming clay
+      pot over a small fire, with old leather belts and a shoe sole on the planks beside it.
+  - chapter: moment
+    file: media/francisco-de-orellana/loop-moment
+    alt: >-
+      Painted animation of two Spaniards working a bellows and hammering nails at a clay forge at
+      dusk beside an unfinished wooden boat, while villagers watch from beside large thatched
+      houses.
 
 comic:
   status: draft
@@ -324,6 +359,19 @@ sources:
       1500. It notes that later counts reflect the impact of European diseases.
 
 media:
+  - id: video-poster
+    file: video-poster.jpg
+    alt: 'Painted frame from the AI-generated film The River Will Not Let Us Go'
+    kind: ai-generated
+    title: 'The River Will Not Let Us Go (film and story-mode loops)'
+    creator: 'Legends of Spain, made with Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)'
+    date: '2026'
+    license: AI-generated; CC BY-SA 4.0 where rights exist
+    attribution: Legends of Spain. AI-generated historical dramatization, not a likeness.
+    notes: >-
+      Generated from the approved script (production/francisco-de-orellana/video-script.md) with the
+      shared pipeline; every still checked for anachronisms before animation. Log:
+      production/francisco-de-orellana/film/README.md.
   - id: portrait
     file: portrait.jpg
     alt: Bronze bust of Francisco de Orellana in Trujillo, a modern imagined likeness
