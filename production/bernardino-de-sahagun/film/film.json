@@ -1,0 +1,80 @@
+{
+  "name": "Bernardino de Sahagún",
+  "title": "The Twelve Books",
+  "poster": { "beat": 4 },
+  "beats": [
+    {
+      "place": "",
+      "narration": "In 1577 a royal order demanded that the manuscripts of Fray Bernardino de Sahagún be collected.",
+      "shots": [["1", 7.0]]
+    },
+    {
+      "place": "Colegio de Santa Cruz, Tlatelolco · 1536",
+      "narration": "He had sailed for New Spain in 1529 and set out to learn Nahuatl. From 1536 he taught Latin at Tlatelolco, in a college founded for the sons of the Nahua nobility.",
+      "shots": [
+        ["21", 8.0],
+        ["2", 8.0]
+      ]
+    },
+    {
+      "place": "A missionary project",
+      "narration": "His aim was missionary. Preachers had to understand Nahua beliefs in order to turn their teaching against them.",
+      "shots": [["3", 7.0]]
+    },
+    {
+      "place": "Antonio Valeriano · Martín Jacobita",
+      "narration": "From 1547 he worked on a vast history in Nahuatl and Spanish. Scholars such as Antonio Valeriano and Martín Jacobita wrote in Nahuatl, and Nahua artists painted the pages.",
+      "shots": [
+        ["4", 8.0],
+        ["41", 7.0]
+      ]
+    },
+    {
+      "place": "1573",
+      "narration": "In 1573 a new superior had his papers scattered among the order's houses.",
+      "shots": [["5", 6.0]]
+    },
+    {
+      "place": "Tlatelolco · 1575–1577",
+      "narration": "Between 1575 and 1577, while epidemic disease ravaged central Mexico, the twelve books were completed.",
+      "shots": [
+        ["6", 6.0],
+        ["61", 5.0]
+      ]
+    },
+    {
+      "place": "",
+      "narration": "Today the Florentine Codex is read as a collective work: a record of Nahua language, knowledge and memory, made inside a project meant to replace much of what it recorded.",
+      "shots": [
+        ["7", 6.0],
+        ["71", 6.0]
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "chapter": "beginning",
+      "shot": "21",
+      "start": 0,
+      "alt": "Painted animation of a young Franciscan friar in a grey-brown habit sitting on a bench in a sunlit adobe courtyard, taking notes as two Nahua men in white cotton cloaks speak to him."
+    },
+    {
+      "chapter": "challenge",
+      "shot": "3",
+      "start": 0,
+      "alt": "Painted animation of a Franciscan friar writing at a plain desk beneath a wooden crucifix, while three young Nahua men in white cloaks talk in the sunlit courtyard beyond the doorway."
+    },
+    {
+      "chapter": "odds",
+      "shot": "4",
+      "start": 0,
+      "alt": "Painted animation of Nahua scholars and painters in white cotton cloaks working along a long table of loose pages, writing, grinding pigments and painting small pictures, while an old friar sits listening at the side."
+    },
+    {
+      "chapter": "moment",
+      "shot": "41",
+      "start": 0,
+      "alt": "Painted animation of a Nahua painter's hand adding blue-green colour with a reed brush to a small picture of a seated man in a white cloak beside a flowering plant, on a loose sheet of paper."
+    }
+  ]
+}

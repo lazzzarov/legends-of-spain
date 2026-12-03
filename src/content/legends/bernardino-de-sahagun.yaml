@@ -159,13 +159,52 @@ otherSide:
   sources: [rah-sahagun, getty-competing-narratives, getty-dfc-richter, eid-megadeath]
 
 video:
-  status: planned
+  # Made with the shared pipeline (production/bernardino-de-sahagun/film/). Published once the editor uploads
+  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
+  status: in-production
   description: >-
-    A 60-second film inside the Colegio de Santa Cruz at Tlatelolco: Nahua scholars and painters and
-    an ageing friar building twelve books together, as epidemics pass outside and a royal order
-    arrives to collect their work.
+    A 77-second AI-generated historical dramatization, “The Twelve Books”, narrated from the sourced
+    chapter.
+  poster: video-poster
+  captions: media/bernardino-de-sahagun/video.en.vtt
+  transcript: >-
+    In 1577 a royal order demanded that the manuscripts of Fray Bernardino de Sahagún be collected.
+    He had sailed for New Spain in 1529 and set out to learn Nahuatl. From 1536 he taught Latin at
+    Tlatelolco, in a college founded for the sons of the Nahua nobility. His aim was missionary.
+    Preachers had to understand Nahua beliefs in order to turn their teaching against them. From
+    1547 he worked on a vast history in Nahuatl and Spanish. Scholars such as Antonio Valeriano and
+    Martín Jacobita wrote in Nahuatl, and Nahua artists painted the pages. In 1573 a new superior
+    had his papers scattered among the order's houses. Between 1575 and 1577, while epidemic disease
+    ravaged central Mexico, the twelve books were completed. Today the Florentine Codex is read as a
+    collective work: a record of Nahua language, knowledge and memory, made inside a project meant
+    to replace much of what it recorded.
+  durationSec: 77
   aiGenerated: true
-  tool: Higgsfield
+  tool: Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)
+
+storyLoops:
+  - chapter: beginning
+    file: media/bernardino-de-sahagun/loop-beginning
+    alt: >-
+      Painted animation of a young Franciscan friar in a grey-brown habit sitting on a bench in a
+      sunlit adobe courtyard, taking notes as two Nahua men in white cotton cloaks speak to him.
+  - chapter: challenge
+    file: media/bernardino-de-sahagun/loop-challenge
+    alt: >-
+      Painted animation of a Franciscan friar writing at a plain desk beneath a wooden crucifix,
+      while three young Nahua men in white cloaks talk in the sunlit courtyard beyond the doorway.
+  - chapter: odds
+    file: media/bernardino-de-sahagun/loop-odds
+    alt: >-
+      Painted animation of Nahua scholars and painters in white cotton cloaks working along a long
+      table of loose pages, writing, grinding pigments and painting small pictures, while an old
+      friar sits listening at the side.
+  - chapter: moment
+    file: media/bernardino-de-sahagun/loop-moment
+    alt: >-
+      Painted animation of a Nahua painter's hand adding blue-green colour with a reed brush to a
+      small picture of a seated man in a white cloak beside a flowering plant, on a loose sheet of
+      paper.
 
 comic:
   status: draft
@@ -283,6 +322,19 @@ sources:
     notes: Not consulted directly (the Digital Florentine Codex site could not be opened during research); described here from the Getty sources.
 
 media:
+  - id: video-poster
+    file: video-poster.jpg
+    alt: 'Painted frame from the AI-generated film The Twelve Books'
+    kind: ai-generated
+    title: 'The Twelve Books (film and story-mode loops)'
+    creator: 'Legends of Spain, made with Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)'
+    date: '2026'
+    license: AI-generated; CC BY-SA 4.0 where rights exist
+    attribution: Legends of Spain. AI-generated historical dramatization, not a likeness.
+    notes: >-
+      Generated from the approved script (production/bernardino-de-sahagun/video-script.md) with the
+      shared pipeline; every still checked for anachronisms before animation. Log:
+      production/bernardino-de-sahagun/film/README.md.
   - id: portrait
     file: portrait.jpg
     alt: Portrait of Fray Bernardino de Sahagún, a photograph of a later lithograph
