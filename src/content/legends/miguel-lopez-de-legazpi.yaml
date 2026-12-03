@@ -149,13 +149,42 @@ otherSide:
   sources: [blair-robertson-v2, blair-robertson-v3, rah-legazpi, rah-urdaneta]
 
 video:
-  status: planned
+  # Made with the shared pipeline (production/miguel-lopez-de-legazpi/film/). Published once the editor uploads
+  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
+  status: in-production
   description: >-
-    A 60-second dramatization: the sealed orders opened at sea, the hungry months in the islands,
-    the San Pedro’s return voyage that opened the galleon route, and the founding of Spanish Manila,
-    told alongside the people who were already there.
+    A 75-second AI-generated historical dramatization, “The Sealed Orders”, narrated from the
+    sourced chapter.
+  poster: video-poster
+  captions: media/miguel-lopez-de-legazpi/video.en.vtt
+  transcript: >-
+    In November 1564, four days out from the port of Navidad, Miguel López de Legazpi opened his
+    sealed orders. They named the Philippines. No ship had yet found a way back east to America. In
+    the islands the Spaniards met hunger and mistrust. At Cebu in April 1565 he sent troops ashore.
+    The people fled, and about a hundred houses burned. On 1 June he sent the San Pedro home under
+    his grandson Felipe de Salcedo, with the friar Andrés de Urdaneta as navigator. Legazpi stayed
+    in Cebu. They sailed north-east, caught the westerly winds and reached Acapulco on 8 October.
+    The way back had been found. Manila was not empty land. It was Maynila, a fortified trading
+    town. In 1570 Legazpi's field commander fought the town, and it burned. In June 1571 Legazpi
+    formally founded Spanish Manila. Until 1815, galleons used the route to link Asia with the
+    Americas. To the people of the islands, this was an invasion.
+  durationSec: 75
   aiGenerated: true
-  tool: Higgsfield
+  tool: Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)
+
+storyLoops:
+  - chapter: moment
+    file: media/miguel-lopez-de-legazpi/loop-moment
+    alt: >-
+      Painted animation of a lone weathered galleon plunging through a cold grey sea under full
+      sails, spray bursting at the bow, a friar in a black habit standing at the rail among a few
+      thin sailors.
+  - chapter: legacy
+    file: media/miguel-lopez-de-legazpi/loop-legacy
+    alt: >-
+      Painted animation of three Tagalog rulers in long embroidered robes and headcloths standing
+      face to face with a grey-bearded Spanish official and his companions, two interpreters
+      speaking between them, before a wooden palisade and stilt houses on a river.
 
 comic:
   status: draft
@@ -291,6 +320,19 @@ sources:
     notes: Says he was born in the tower around 1502, moved to Mexico in 1528 and married Isabel Garcés in 1532.
 
 media:
+  - id: video-poster
+    file: video-poster.jpg
+    alt: 'Painted frame from the AI-generated film The Sealed Orders'
+    kind: ai-generated
+    title: 'The Sealed Orders (film and story-mode loops)'
+    creator: 'Legends of Spain, made with Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)'
+    date: '2026'
+    license: AI-generated; CC BY-SA 4.0 where rights exist
+    attribution: Legends of Spain. AI-generated historical dramatization, not a likeness.
+    notes: >-
+      Generated from the approved script (production/miguel-lopez-de-legazpi/video-script.md) with
+      the shared pipeline; every still checked for anachronisms before animation. Log:
+      production/miguel-lopez-de-legazpi/film/README.md.
   - id: portrait
     file: portrait.jpg
     alt: Wood-engraved portrait of Miguel López de Legazpi from an 1887 Spanish magazine, an imagined likeness

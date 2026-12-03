@@ -1,0 +1,68 @@
+{
+  "name": "Miguel López de Legazpi",
+  "title": "The Sealed Orders",
+  "poster": { "beat": 4 },
+  "beats": [
+    {
+      "place": "",
+      "narration": "In November 1564, four days out from the port of Navidad, Miguel López de Legazpi opened his sealed orders.",
+      "shots": [["1", 9.0]]
+    },
+    {
+      "place": "The Pacific · 1564",
+      "narration": "They named the Philippines. No ship had yet found a way back east to America.",
+      "shots": [["2", 6.0]]
+    },
+    {
+      "place": "Cebu · April 1565",
+      "narration": "In the islands the Spaniards met hunger and mistrust. At Cebu in April 1565 he sent troops ashore. The people fled, and about a hundred houses burned.",
+      "shots": [
+        ["31", 6.0],
+        ["3", 6.0]
+      ]
+    },
+    {
+      "place": "Cebu · 1 June 1565",
+      "narration": "On 1 June he sent the San Pedro home under his grandson Felipe de Salcedo, with the friar Andrés de Urdaneta as navigator. Legazpi stayed in Cebu.",
+      "shots": [
+        ["41", 6.0],
+        ["4", 7.0]
+      ]
+    },
+    {
+      "place": "Acapulco · 8 October 1565",
+      "narration": "They sailed north-east, caught the westerly winds and reached Acapulco on 8 October. The way back had been found.",
+      "shots": [["5", 9.0]]
+    },
+    {
+      "place": "Manila · 24 June 1571",
+      "narration": "Manila was not empty land. It was Maynila, a fortified trading town. In 1570 Legazpi's field commander fought the town, and it burned. In June 1571 Legazpi formally founded Spanish Manila.",
+      "shots": [
+        ["61", 8.0],
+        ["6", 8.0]
+      ]
+    },
+    {
+      "place": "",
+      "narration": "Until 1815, galleons used the route to link Asia with the Americas. To the people of the islands, this was an invasion.",
+      "shots": [
+        ["7", 6.0, 1.06],
+        ["71", 6.0, 1.08]
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "chapter": "moment",
+      "shot": "5",
+      "start": 0,
+      "alt": "Painted animation of a lone weathered galleon plunging through a cold grey sea under full sails, spray bursting at the bow, a friar in a black habit standing at the rail among a few thin sailors."
+    },
+    {
+      "chapter": "legacy",
+      "shot": "6",
+      "start": 0,
+      "alt": "Painted animation of three Tagalog rulers in long embroidered robes and headcloths standing face to face with a grey-bearded Spanish official and his companions, two interpreters speaking between them, before a wooden palisade and stilt houses on a river."
+    }
+  ]
+}
