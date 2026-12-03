@@ -145,12 +145,48 @@ otherSide:
   sources: [bossche-encyclopedie-empel, rah-arias-de-bobadilla]
 
 video:
-  status: planned
+  # Made with the shared pipeline (production/francisco-arias-de-bobadilla/film/). Published once the editor uploads
+  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
+  status: in-production
   description: >-
-    A 60-second dramatization: the dykes cut, the tercio stranded at Empel, the winter frost, and the
-    escape across the ice — with the Marian image presented clearly as tradition.
+    A 78-second AI-generated historical dramatization, “The Night the Water Froze”, narrated from
+    the sourced chapter.
+  poster: video-poster
+  captions: media/francisco-arias-de-bobadilla/video.en.vtt
+  transcript: >-
+    Late in 1585, a Spanish tercio in the Netherlands sought winter quarters. Its commander was
+    Francisco Arias de Bobadilla. That November his men crossed the Maas onto an island between two
+    rivers. Then Philip of Hohenlohe arrived with a Dutch fleet and cut the dykes. The island began
+    to drown. They were stranded on higher ground at Empel, ringed by floodwater and ships. Food was
+    short, and every attempt to escape failed. Spanish tradition adds that a soldier digging a
+    trench unearthed a painting of the Immaculate Conception. On the night of 7 December a bitter
+    wind brought a hard frost. Fearing his ships would be frozen in, Hohenlohe pulled back. Spanish
+    accounts describe an attack across the ice at dawn; Dutch-based accounts stress the escape. The
+    flood, the frost and the escape are documented. That it was a miracle is a matter of faith.
+    Empel was part of a long war in which Spain was suppressing a revolt.
+  durationSec: 78
   aiGenerated: true
-  tool: Higgsfield
+  tool: Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)
+
+storyLoops:
+  - chapter: challenge
+    file: media/francisco-arias-de-bobadilla/loop-challenge
+    alt: >-
+      Painted animation of water pouring through a breach in an earthen river dyke into flat green
+      fields, with small figures digging at the gap and three single-masted river boats moored
+      alongside under a grey sky.
+  - chapter: odds
+    file: media/francisco-arias-de-bobadilla/loop-odds
+    alt: >-
+      Painted animation of cold, cloaked soldiers in round helmets huddled around a small fire
+      beside a plain brick village church on a rise, one passing a crust of bread to another, with
+      pikes stacked behind them and still floodwater all around.
+  - chapter: moment
+    file: media/francisco-arias-de-bobadilla/loop-moment
+    alt: >-
+      Painted animation of a long line of pikemen, seen from behind, walking out across frozen
+      floodwater at dawn while three distant sailing boats move away along a strip of open water,
+      with a brick church tower among frosted trees.
 
 comic:
   status: draft
@@ -261,6 +297,19 @@ sources:
     notes: Names the Tercio Viejo de Zamora and a rebel fleet of ten ships.
 
 media:
+  - id: video-poster
+    file: video-poster.jpg
+    alt: 'Painted frame from the AI-generated film The Night the Water Froze'
+    kind: ai-generated
+    title: 'The Night the Water Froze (film and story-mode loops)'
+    creator: 'Legends of Spain, made with Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)'
+    date: '2026'
+    license: AI-generated; CC BY-SA 4.0 where rights exist
+    attribution: Legends of Spain. AI-generated historical dramatization, not a likeness.
+    notes: >-
+      Generated from the approved script (production/francisco-arias-de-bobadilla/video-script.md)
+      with the shared pipeline; every still checked for anachronisms before animation. Log:
+      production/francisco-arias-de-bobadilla/film/README.md.
   - id: portrait
     alt: Portrait of Francisco Arias de Bobadilla — no verified likeness identified yet
     kind: historical
