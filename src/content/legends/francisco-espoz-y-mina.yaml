@@ -153,9 +153,9 @@ otherSide:
   sources: [rah-espoz-y-mina, portillo-esdaile-2007, enciclopedia-catalana]
 
 video:
-  # Made with the shared pipeline (production/francisco-espoz-y-mina/film/). Published once the editor uploads
-  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
-  status: in-production
+  status: published
+  provider: youtube
+  src: tLahoCy6lZQ
   description: >-
     An 81-second AI-generated historical dramatization, “Behind the Lines”, narrated from the
     sourced chapter.
