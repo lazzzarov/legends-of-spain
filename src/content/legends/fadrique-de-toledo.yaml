@@ -140,9 +140,9 @@ otherSide:
   sources: [schwartz-review-2024, iglesias-magalhaes-2010]
 
 video:
-  # Made with the shared pipeline (production/fadrique-de-toledo/film/). Published once the editor uploads
-  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
-  status: in-production
+  status: published
+  provider: youtube
+  src: 7hMVxYiByH8
   description: >-
     An 81-second AI-generated historical dramatization, “Two Crowns, One Fleet”, narrated from the
     sourced chapter.

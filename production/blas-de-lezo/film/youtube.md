@@ -14,7 +14,7 @@ Awaiting the editor's review of the film. Upload from your own YouTube account (
 ## Title
 
 ```
-The City That Would Not Fall: Blas de Lezo and the siege of Cartagena de Indias, 1741 | Legends of Spain
+The City That Would Not Fall: Blas de Lezo and Cartagena de Indias, 1741 | Legends of Spain
 ```
 
 ## Description

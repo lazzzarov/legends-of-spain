@@ -48,7 +48,7 @@ test.describe('Elcano story page (build with drafts)', () => {
   });
 
   test('hides a film until it is published', async ({ page }) => {
-    await page.goto('legends/blas-de-lezo/');
+    await page.goto('legends/francisco-javier-balmis/');
     await expect(page.locator('#video')).toHaveCount(0);
   });
 
