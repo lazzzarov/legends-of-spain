@@ -154,9 +154,9 @@ otherSide:
   sources: [rah-elcano, pigafetta-stanley, elcano-testament-1526]
 
 video:
-  # Pilot film made 2026-11-13 (production/juan-sebastian-elcano/pilot/). Published once the editor
-  # uploads it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
-  status: in-production
+  status: published
+  provider: youtube
+  src: A44CwqPwLWk
   description: >-
     An 84-second dramatization of the homeward voyage: the decision at Tidore, the weeks off the
     Cape of Good Hope, the escape from Cape Verde and the Victoria’s arrival at Sanlúcar.

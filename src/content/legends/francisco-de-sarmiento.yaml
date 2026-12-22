@@ -156,9 +156,9 @@ otherSide:
   sources: [rah-sarmiento, gonzalez-castrillo-2013, floristan-2023]
 
 video:
-  # Made with the shared pipeline (production/francisco-de-sarmiento/film/). Published once the editor uploads
-  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
-  status: in-production
+  status: published
+  provider: youtube
+  src: ZJOKrDswDl8
   description: >-
     A 70-second AI-generated historical dramatization, “The Offer at Castelnuovo”, narrated from the
     sourced chapter.

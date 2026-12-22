@@ -145,9 +145,9 @@ otherSide:
   sources: [bossche-encyclopedie-empel, rah-arias-de-bobadilla]
 
 video:
-  # Made with the shared pipeline (production/francisco-arias-de-bobadilla/film/). Published once the editor uploads
-  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
-  status: in-production
+  status: published
+  provider: youtube
+  src: XbQaWZYBjbQ
   description: >-
     A 78-second AI-generated historical dramatization, “The Night the Water Froze”, narrated from
     the sourced chapter.

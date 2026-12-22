@@ -149,9 +149,9 @@ otherSide:
   sources: [rah-bazan, rgm-gonzalez-molina]
 
 video:
-  # Made with the shared pipeline (production/alvaro-de-bazan/film/). Published once the editor uploads
-  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
-  status: in-production
+  status: published
+  provider: youtube
+  src: WAXYnnFynRs
   description: >-
     A 77-second AI-generated historical dramatization, “From the Sea”, narrated from the sourced
     chapter.

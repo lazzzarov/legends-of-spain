@@ -157,9 +157,9 @@ otherSide:
     ]
 
 video:
-  # Made with the shared pipeline (production/francisco-de-orellana/film/). Published once the editor uploads
-  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
-  status: in-production
+  status: published
+  provider: youtube
+  src: ClyhRsKmfkU
   description: >-
     A 69-second AI-generated historical dramatization, “The River Will Not Let Us Go”, narrated from
     the sourced chapter.

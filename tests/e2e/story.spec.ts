@@ -27,8 +27,28 @@ test.describe('Elcano story page (build with drafts)', () => {
     await expect(page).toHaveURL(new RegExp(`#cite-legacy-${letter}$`));
   });
 
-  test('hides the video until it is published', async ({ page }) => {
+  test('shows the published film behind a click-to-load player, labelled as AI', async ({
+    page,
+  }) => {
+    const youtube: string[] = [];
+    await page.route(/youtube/, (route) => {
+      youtube.push(route.request().url());
+      return route.abort();
+    });
     await page.goto(ELCANO);
+    const video = page.locator('section[aria-labelledby="video"]');
+    await expect(video).toContainText('AI-generated historical dramatization');
+    await expect(video.locator('iframe')).toHaveCount(0);
+    expect(youtube).toEqual([]);
+    await video.getByRole('button', { name: /^Play video/ }).click();
+    await expect(video.locator('iframe')).toHaveAttribute(
+      'src',
+      new RegExp(`youtube-nocookie\\.com/embed/${elcano.video!.src}\\?`),
+    );
+  });
+
+  test('hides a film until it is published', async ({ page }) => {
+    await page.goto('legends/blas-de-lezo/');
     await expect(page.locator('#video')).toHaveCount(0);
   });
 

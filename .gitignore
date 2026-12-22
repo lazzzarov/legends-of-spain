@@ -34,6 +34,7 @@ production/*/pilot/**
 # Film working media (large); only the cut description is tracked
 production/*/film/**
 !production/*/film/film.json
+!production/*/film/*.md
 
 # Copies of the finished films, gathered for uploading
 production/youtube-uploads/
