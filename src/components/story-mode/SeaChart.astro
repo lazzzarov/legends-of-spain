@@ -76,7 +76,7 @@ const last = items.at(-1);
       >
         <a href={legendPath(s.slug)} class="stop-link" data-story-open={s.slug}>
           {s.image ? (
-            <Image src={s.image} alt="" width={160} height={160} class="face" loading="eager" />
+            <Image src={s.image} alt="" width={160} height={160} class="face" loading="lazy" />
           ) : (
             <span class="face plate" aria-hidden="true">
               {initials(s.name)}

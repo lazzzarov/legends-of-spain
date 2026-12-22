@@ -90,8 +90,33 @@ const jsonLd = JSON.stringify(legendJsonLd(legend.id, d, Astro.site!));
   <script slot="head" type="application/ld+json" is:inline set:html={jsonLd} />
   <StatusBanner status={d.review.status} />
 
+  {video?.vertical && (
+    <section id="film-top" aria-label={`Film: ${d.name.display}`} class="bg-[#0b0a08] md:hidden">
+      <div class="relative mx-auto aspect-[9/16] max-h-[80svh]">
+        <video
+          class="absolute inset-0 h-full w-full object-cover"
+          controls
+          muted
+          playsinline
+          preload="metadata"
+          poster={withBase(video.vertical.poster)}
+          aria-label={`${d.name.display}: AI-generated historical dramatization`}
+          data-vertical-film
+        >
+          <source src={withBase(video.vertical.src)} type="video/mp4" />
+          {video.captions && (
+            <track kind="captions" src={withBase(video.captions)} srclang="en" label="English" default />
+          )}
+        </video>
+        <span class="pointer-events-none absolute top-3 left-3 rounded bg-burgundy px-2.5 py-1 font-ui text-[11px] font-semibold tracking-[0.08em] text-parchment uppercase">
+          AI-generated historical dramatization
+        </span>
+      </div>
+    </section>
+  )}
+
   <section class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-12 gap-y-8 px-4 pt-12 pb-10 sm:px-6 sm:pt-14">
-    <div class="w-full max-w-[380px] flex-[0_1_380px]">
+    <div class="order-2 w-full max-w-[380px] flex-[0_1_380px] md:order-none">
       <Portrait slug={legend.id} name={d.name.display} media={portrait} loading="eager" />
     </div>
     <header class="flex min-w-0 flex-[1_1_480px] flex-col gap-4">
@@ -152,7 +177,12 @@ const jsonLd = JSON.stringify(legendJsonLd(legend.id, d, Astro.site!));
         {d.chapters.map((c, i) => (
           <>
             {i > 0 && <SmallDivider />}
-            <Chapter chapter={c} citations={cite(c.sources)} first={i === 0} />
+            <Chapter
+              chapter={c}
+              citations={cite(c.sources)}
+              first={i === 0}
+              loop={d.storyLoops.find((l) => l.chapter === c.key)}
+            />
           </>
         ))}
       </section>
@@ -188,3 +218,24 @@ const jsonLd = JSON.stringify(legendJsonLd(legend.id, d, Astro.site!));
     </article>
   </div>
 </BaseLayout>
+
+<script>
+  // Phones: the film at the top starts muted as soon as it is on screen, like the feed
+  // (never with reduced motion or data saving); the native controls turn the sound on.
+  import { inView } from 'motion';
+
+  type NetInfo = { saveData?: boolean };
+  const film = document.querySelector<HTMLVideoElement>('#film-top [data-vertical-film]');
+  const saveData = Boolean((navigator as Navigator & { connection?: NetInfo }).connection?.saveData);
+  if (
+    film &&
+    window.matchMedia('(max-width: 767px)').matches &&
+    !saveData &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    inView(film, () => {
+      void film.play().catch(() => {});
+      return () => film.pause();
+    }, { amount: 0.4 });
+  }
+</script>

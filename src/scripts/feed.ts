@@ -66,6 +66,16 @@ if (feed) {
         caption.textContent = cue ? cue.text : '';
       });
     }
+    // Text steps back two seconds into playback; pausing brings it back.
+    let quietTimer: number | undefined;
+    video.addEventListener('playing', () => {
+      window.clearTimeout(quietTimer);
+      quietTimer = window.setTimeout(() => slide.classList.add('is-quiet'), 2000);
+    });
+    video.addEventListener('pause', () => {
+      window.clearTimeout(quietTimer);
+      slide.classList.remove('is-quiet');
+    });
     const bar = slide.querySelector<HTMLElement>('[data-feed-progress]')!;
     video.addEventListener('timeupdate', () => {
       if (video.duration) bar.style.width = `${(video.currentTime / video.duration) * 100}%`;
@@ -182,6 +192,10 @@ if (feed) {
 
   const start = () => {
     if (!phone.matches || document.documentElement.classList.contains('feed-off')) return;
+    // The film in view loads before anything else on the page.
+    const first = slides.find((s) => s.dataset.slug && s.dataset.slug === location.hash.slice(6)) ?? slides[0]!;
+    const firstVideo = videoOf(first);
+    if (firstVideo && autoplay()) firstVideo.preload = 'auto';
     const slug = location.hash.startsWith('#feed-') ? location.hash.slice(6) : '';
     const target = slides.find((s) => s.dataset.slug && s.dataset.slug === slug);
     if (target) track.scrollTop = target.offsetTop;

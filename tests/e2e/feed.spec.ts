@@ -138,7 +138,7 @@ test.describe('legend page order', () => {
     const facade = page.locator('[data-video-embed]');
     if (isMobile) {
       await expect(vertical).toBeVisible();
-      await expect(vertical).toHaveAttribute('preload', 'none');
+      await expect(vertical).toHaveAttribute('aria-label', /AI-generated/);
       await expect(facade).toBeHidden();
     } else {
       await expect(vertical).toBeHidden();

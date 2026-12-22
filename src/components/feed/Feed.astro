@@ -80,6 +80,12 @@ const total = legends.length;
               </span>
               Moment
             </button>
+            <a href={legendPath(legend.id)} class="feed-btn" aria-label={`The full story of ${d.name.display}`}>
+              <span class="feed-round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </span>
+              Story
+            </a>
             <button type="button" class="feed-btn" data-feed-share data-url={legendPath(legend.id)} data-title={d.name.display} hidden>
               <span class="feed-round">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>
@@ -90,12 +96,12 @@ const total = legends.length;
 
           <div class="feed-text">
             <p class="feed-caption font-ui" data-feed-caption aria-hidden="true"></p>
-            <p class="feed-era font-ui" data-feed-rise>{era}</p>
+            <p class="feed-era feed-extra font-ui" data-feed-rise>{era}</p>
             <h2 class="feed-name font-display" data-feed-name>
               {d.name.display.split(' ').map((w) => (<><span class="feed-word">{w}</span> </>))}
             </h2>
-            <p class="feed-tagline font-serif" data-feed-rise>{d.tagline}</p>
-            <div class="feed-actions font-ui" data-feed-rise>
+            <p class="feed-tagline feed-extra font-serif" data-feed-rise>{d.tagline}</p>
+            <div class="feed-actions feed-extra font-ui" data-feed-rise>
               {vertical && (
                 <button type="button" class="feed-watch" data-feed-watch hidden>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg>
@@ -292,6 +298,34 @@ const total = legends.length;
     flex-direction: column;
     gap: 10px;
     z-index: 2;
+  }
+  /* While a film plays, the text steps back after two seconds so the picture and captions
+     show; a tap (pause) or keyboard focus brings it back. */
+  .feed-extra {
+    transition:
+      opacity 0.45s ease,
+      max-height 0.45s ease,
+      visibility 0s linear 0s;
+    max-height: 160px;
+  }
+  .feed-slide.is-quiet .feed-text:not(:focus-within) .feed-extra {
+    opacity: 0;
+    max-height: 0;
+    visibility: hidden;
+    overflow: hidden;
+    transition:
+      opacity 0.45s ease,
+      max-height 0.45s ease 0.1s,
+      visibility 0s linear 0.55s;
+  }
+  .feed-slide.is-quiet .feed-hint {
+    opacity: 0;
+  }
+  .feed-slide.is-quiet .feed-scrim {
+    opacity: 0.55;
+  }
+  .feed-scrim {
+    transition: opacity 0.6s ease;
   }
   .feed-era {
     margin: 0;

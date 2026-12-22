@@ -5,34 +5,54 @@ import VerificationBadge from './VerificationBadge.astro';
 import type { CitationIndex } from '../../lib/citations';
 import type { Legend } from '../../lib/schema';
 
+/**
+ * Key facts: one lead fact on a dark card, the rest as white cards. The lead is the first
+ * verified whole number (counts are the most striking facts), else the first fact.
+ * Whole numbers count up once as they come into view, unless the visitor asks for reduced motion.
+ */
 interface Props {
   facts: Legend['facts'];
   cite: CitationIndex['numbers'];
 }
 const { facts, cite } = Astro.props;
+const whole = (v: string) => /^\d{2,6}$/.test(v);
+let leadIndex = facts.findIndex((f) => f.status === 'verified' && whole(f.value));
+if (leadIndex < 0) leadIndex = 0;
+const ordered = facts.map((f, i) => ({ f, i }));
+const lead = ordered[leadIndex]!;
+const rest = ordered.filter((x) => x.i !== leadIndex);
 ---
 
 <section data-reveal aria-labelledby="facts" class="scroll-mt-6">
   <SectionHeading id="facts">Key Facts</SectionHeading>
-  <dl
-    class="m-0 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] border border-sepia bg-cream"
-    style="background-image:linear-gradient(rgb(139 90 43/.08) 1px,transparent 1px),linear-gradient(90deg,rgb(139 90 43/.08) 1px,transparent 1px);background-size:24px 24px"
-  >
-    {facts.map((f, i) => (
-      <div class="-mr-px -mb-px flex flex-col gap-1.5 border-r border-b border-dashed border-caramel p-6">
-        <dt class="order-2 font-ui text-xs font-semibold tracking-[0.1em] text-burgundy uppercase">
-          {f.label}
-        </dt>
-        <dd class="order-1 m-0 font-display text-[clamp(2.5rem,5vw,3.5rem)] leading-none text-umber">
-          {/^\d{2,6}$/.test(f.value) ? <span data-countup={f.value}>{f.value}</span> : f.value}
+  <dl class="m-0 grid gap-3 sm:grid-cols-2">
+    <div class="fact-lead flex flex-col gap-2 rounded-2xl bg-[#0b0a08] p-6 text-[#f3ebdd] sm:col-span-2 sm:p-8">
+      <dt class="order-2 font-ui text-sm font-semibold text-[#f3ebdd]">{lead.f.label}</dt>
+      <dd class="order-1 m-0 font-display text-[clamp(3.5rem,12vw,5.5rem)] leading-none text-[#e9c46a]">
+        {whole(lead.f.value) ? <span data-countup={lead.f.value}>{lead.f.value}</span> : lead.f.value}
+        {lead.f.unit && <span class="text-3xl"> {lead.f.unit}</span>}
+      </dd>
+      <dd class="order-3 m-0 max-w-prose text-[16px] leading-relaxed text-[#f3ebdd]/85 [&_a]:text-[#e9c46a]">
+        {lead.f.explanation}
+        <Citations numbers={cite(lead.f.sources)} prefix={`fact-${lead.i}`} />
+      </dd>
+      <dd class="order-4 m-0 mt-1">
+        <VerificationBadge status={lead.f.status} tone="dark" />
+      </dd>
+    </div>
+    {rest.map(({ f, i }) => (
+      <div class="grid grid-cols-[1fr_auto] items-start gap-x-3 gap-y-1.5 rounded-2xl border border-[#e6dccb] bg-white p-5 shadow-[0_1px_2px_rgb(59_36_22/0.06)]">
+        <dt class="order-3 col-span-2 mt-1 font-ui text-[15px] font-semibold text-ink">{f.label}</dt>
+        <dd class="order-1 m-0 font-display text-[clamp(2.25rem,7vw,2.75rem)] leading-none text-ink">
+          {whole(f.value) ? <span data-countup={f.value}>{f.value}</span> : f.value}
           {f.unit && <span class="text-2xl"> {f.unit}</span>}
         </dd>
-        <dd class="order-3 m-0 text-[15px] leading-normal">
+        <dd class="order-2 m-0">
+          <VerificationBadge status={f.status} />
+        </dd>
+        <dd class="order-4 col-span-2 m-0 text-[15px] leading-normal text-burnt">
           {f.explanation}
           <Citations numbers={cite(f.sources)} prefix={`fact-${i}`} />
-        </dd>
-        <dd class="order-4 m-0 mt-1">
-          <VerificationBadge status={f.status} />
         </dd>
       </div>
     ))}

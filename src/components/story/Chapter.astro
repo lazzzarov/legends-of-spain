@@ -2,7 +2,8 @@
 import Citations from './Citations.astro';
 import ReadMore from './ReadMore.astro';
 import VerificationBadge from './VerificationBadge.astro';
-import type { Chapter } from '../../lib/schema';
+import type { Chapter, Legend } from '../../lib/schema';
+import { withBase } from '../../lib/paths';
 import { CHAPTER_NUMERAL } from '../../i18n/en';
 
 interface Props {
@@ -10,11 +11,35 @@ interface Props {
   citations: number[];
   /** The first chapter opens with an engraved drop cap. */
   first?: boolean;
+  /** The chapter's AI-generated painted loop, if the film made one: shown above the text. */
+  loop?: Legend['storyLoops'][number];
 }
-const { chapter, citations, first = false } = Astro.props;
+const { chapter, citations, first = false, loop } = Astro.props;
 ---
 
 <section id={chapter.key} aria-labelledby={`${chapter.key}-title`} class="flex flex-col gap-3.5">
+  {loop && (
+    <figure class="m-0 mb-1 flex flex-col gap-1.5">
+      <div class="relative aspect-video overflow-hidden rounded-xl bg-umber">
+        <video
+          class="absolute inset-0 h-full w-full object-cover"
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster={withBase(`${loop.file}.jpg`)}
+          aria-label={loop.alt}
+          data-chapter-loop
+        >
+          <source src={withBase(`${loop.file}.webm`)} type="video/webm" />
+          <source src={withBase(`${loop.file}.mp4`)} type="video/mp4" />
+        </video>
+      </div>
+      <figcaption class="font-ui text-xs text-burnt">
+        AI-generated painting · silent loop · not a likeness
+      </figcaption>
+    </figure>
+  )}
   <div class="flex flex-wrap items-center justify-between gap-3">
     <h3
       id={`${chapter.key}-title`}
@@ -34,3 +59,23 @@ const { chapter, citations, first = false } = Astro.props;
     </ReadMore>
   )}
 </section>
+
+<script>
+  // Chapter loops play only while on screen, never with reduced motion or data saving.
+  import { inView } from 'motion';
+
+  type NetInfo = { saveData?: boolean };
+  const saveData = Boolean((navigator as Navigator & { connection?: NetInfo }).connection?.saveData);
+  if (!saveData && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const video of document.querySelectorAll<HTMLVideoElement>('[data-chapter-loop]')) {
+      inView(
+        video,
+        () => {
+          void video.play().catch(() => {});
+          return () => video.pause();
+        },
+        { amount: 0.5 },
+      );
+    }
+  }
+</script>

@@ -37,25 +37,9 @@ const minutes = video.durationSec
     The Story in {video.durationSec ? `${video.durationSec} Seconds` : 'Brief'}
   </SectionHeading>
   {video.vertical && (
-    <div class="relative mx-auto aspect-[9/16] max-h-[82svh] overflow-hidden border border-ink bg-ink md:hidden">
-      <video
-        class="absolute inset-0 h-full w-full object-cover"
-        controls
-        preload="none"
-        playsinline
-        poster={withBase(video.vertical.poster)}
-        aria-label={title}
-        data-vertical-film
-      >
-        <source src={withBase(video.vertical.src)} type="video/mp4" />
-        {video.captions && (
-          <track kind="captions" src={withBase(video.captions)} srclang="en" label="English" default />
-        )}
-      </video>
-      <span class="pointer-events-none absolute top-3 left-3 bg-burgundy px-2.5 py-1 font-ui text-[11px] font-semibold tracking-[0.08em] text-parchment uppercase">
-        AI-generated historical dramatization
-      </span>
-    </div>
+    <a href="#film-top" class="mb-3 inline-flex min-h-11 items-center gap-2 font-ui text-sm font-semibold text-burgundy md:hidden">
+      <span aria-hidden="true">▲</span> The film plays at the top of this page
+    </a>
   )}
   <div
     class:list={[
