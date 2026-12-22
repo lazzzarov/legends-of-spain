@@ -1,0 +1,122 @@
+{
+  "name": "Francisco Espoz y Mina",
+  "title": "Behind the Lines",
+  "poster": {
+    "beat": 4
+  },
+  "beats": [
+    {
+      "place": "",
+      "narration": "On 29 March 1810 French troops surprised Navarrese guerrillas at Labiano and captured their leader, Javier Mina.",
+      "shots": [
+        [
+          "1",
+          8.0
+        ]
+      ]
+    },
+    {
+      "place": "Labiano, Navarre · 29 March 1810",
+      "narration": "His uncle Francisco Espoz escaped with six men. They chose him as chief, though he had never commanded. Soon some 400 more followed.",
+      "shots": [
+        [
+          "2",
+          8.0
+        ]
+      ]
+    },
+    {
+      "place": "Navarre · 1810–1811",
+      "narration": "To pay and feed his men without plundering, he set up customs posts, collected taxes and tithes, and ran hospitals and courts.",
+      "shots": [
+        [
+          "3",
+          6.0
+        ],
+        [
+          "31",
+          5.0
+        ]
+      ]
+    },
+    {
+      "place": "Arlabán pass · 25 May 1811",
+      "narration": "On 25 May 1811 he ambushed a French convoy in the Arlabán pass, each man with a single cartridge. Around 1,000 Spanish and British prisoners were freed.",
+      "shots": [
+        [
+          "4",
+          8.0
+        ],
+        [
+          "41",
+          7.0
+        ]
+      ]
+    },
+    {
+      "place": "Navarre · 1811",
+      "narration": "That order rested on coercion. Priests and mayors were made to inform for him, and the war was brutal on both sides.",
+      "shots": [
+        [
+          "5",
+          9.0
+        ]
+      ]
+    },
+    {
+      "place": "Vitoria · 1813",
+      "narration": "Guerrillas alone did not drive out the French. Vitoria, the decisive victory of 1813, was won by Wellington’s allied army, with Espoz pinning down French forces.",
+      "shots": [
+        [
+          "6",
+          8.0
+        ],
+        [
+          "61",
+          8.0
+        ]
+      ]
+    },
+    {
+      "place": "",
+      "narration": "Peace brought no reward. In 1814 he marched on Pamplona in a failed coup. His officers refused to follow; he fled to France.",
+      "shots": [
+        [
+          "7",
+          7.0
+        ],
+        [
+          "71",
+          5.0,
+          1.06
+        ]
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "chapter": "challenge",
+      "shot": "2",
+      "start": 0,
+      "alt": "Painted animation of seven Navarrese countrymen with muskets on a grassy hillside above a stone village, six of them facing a sturdy man in a brown jacket, red sash and dark cloak as the wind moves their clothes."
+    },
+    {
+      "chapter": "odds",
+      "shot": "3",
+      "start": 0,
+      "alt": "Painted animation of a guerrilla customs post on a mountain road, where a clerk at a wooden table writes in a ledger beside stacks of coins as a muleteer pays, a mule train waits and armed guerrillas in red sashes stand by."
+    },
+    {
+      "chapter": "moment",
+      "shot": "4",
+      "start": 0,
+      "alt": "Painted animation of guerrillas with bayoneted muskets hidden among rocks and ferns on both slopes of a wooded pass before dawn, watching an empty road while lantern lights approach far down the valley."
+    },
+    {
+      "chapter": "legacy",
+      "shot": "7",
+      "start": 0,
+      "alt": "Painted animation of a night road under the moon, where a bareheaded commander in a dark greatcoat watches three officers walk away with a lantern while his soldiers stand silent, a low bastioned citadel on the horizon."
+    }
+  ]
+}

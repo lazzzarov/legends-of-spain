@@ -156,13 +156,48 @@ otherSide:
   sources: [tuells-duro-2015, rah-balmis, tuells-franco-paredes-2023]
 
 video:
-  status: planned
+  # Made with the shared pipeline (production/francisco-javier-balmis/film/). Published once the editor uploads
+  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
+  status: in-production
   description: >-
-    A 60-second dramatization of the vaccine’s journey: the María Pita leaving A Coruña with 22
-    children, the near-break of the chain before Venezuela, the split at Caracas and the crossing to
-    Manila. Isabel Zendal and the children are shown as central to the story.
+    A 79-second AI-generated historical dramatization, “Arm to Arm”, narrated from the sourced
+    chapter.
+  poster: video-poster
+  captions: media/francisco-javier-balmis/video.en.vtt
+  transcript: >-
+    In 1803 a smallpox vaccine existed, but attempts to ship it in sealed glass had failed.
+    Francisco Javier Balmis, a surgeon from Alicante, had not invented it. His idea was to move it
+    alive, from arm to arm, in children. On 30 November the María Pita left A Coruña with 22
+    foundling boys aged three to nine. Nobody asked their consent. Isabel Zendal cared for them.
+    Nearing Venezuela, only one child still carried live vaccine. In Caracas it took hold and the
+    expedition split. José Salvany led a team south and died in Cochabamba in 1810. Balmis went on
+    through Mexico and crossed the Pacific with 26 Mexican children, reaching Manila in April 1805.
+    The children paid a price. The Galician boys were left in a Mexico City poorhouse and never
+    returned to Spain. Balmis protested that promises to them were not kept. Vaccination boards kept
+    the vaccine alive. The expedition belonged to many: Zendal, Salvany, Balmis and the children.
+  durationSec: 79
   aiGenerated: true
-  tool: Higgsfield
+  tool: Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)
+
+storyLoops:
+  - chapter: challenge
+    file: media/francisco-javier-balmis/loop-challenge
+    alt: >-
+      Painted animation of an open wooden chest lined with straw holding small sealed glass plates
+      and wax-stoppered glass vials beside a candle, with an old world map marked with dotted sea
+      routes on the wall behind.
+  - chapter: odds
+    file: media/francisco-javier-balmis/loop-odds
+    alt: >-
+      Painted animation of a line of small boys in grey coats and caps walking up a gangway onto a
+      three-masted ship at a stone quay on a grey morning, while a woman in a white cap and brown
+      shawl holds the youngest boy by the hand.
+  - chapter: moment
+    file: media/francisco-javier-balmis/loop-moment
+    alt: >-
+      Painted animation of a lone sailing ship on a wide sunlit ocean above an engraving-style
+      cutaway of its cramped hold, where small boys rest on blankets among barrels, sacks and coils
+      of rope.
 
 comic:
   status: draft
@@ -294,6 +329,19 @@ sources:
     notes: Salvany's death in Cochabamba on 21 July 1810 and his burial in the church of San Francisco.
 
 media:
+  - id: video-poster
+    file: video-poster.jpg
+    alt: 'Painted frame from the AI-generated film Arm to Arm'
+    kind: ai-generated
+    title: 'Arm to Arm (film and story-mode loops)'
+    creator: 'Legends of Spain, made with Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)'
+    date: '2026'
+    license: AI-generated; CC BY-SA 4.0 where rights exist
+    attribution: Legends of Spain. AI-generated historical dramatization, not a likeness.
+    notes: >-
+      Generated from the approved script (production/francisco-javier-balmis/video-script.md) with
+      the shared pipeline; every still checked for anachronisms before animation. Log:
+      production/francisco-javier-balmis/film/README.md.
   - id: portrait
     file: portrait.jpg
     alt: Engraved bust portrait of Francisco Javier Balmis

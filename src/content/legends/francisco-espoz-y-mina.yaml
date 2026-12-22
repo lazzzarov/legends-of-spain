@@ -153,13 +153,54 @@ otherSide:
   sources: [rah-espoz-y-mina, portillo-esdaile-2007, enciclopedia-catalana]
 
 video:
-  status: planned
+  # Made with the shared pipeline (production/francisco-espoz-y-mina/film/). Published once the editor uploads
+  # it to YouTube and the 11-character id goes in `src` with `provider: youtube`.
+  status: in-production
   description: >-
-    A 60-second dramatization: the capture of Javier Mina at Labiano, Espoz rebuilding the band, the
-    dawn ambush at the Arlabán pass and the failed march on Pamplona in 1814. It also shows the
-    coercion and reprisals behind the guerrilla war.
+    An 81-second AI-generated historical dramatization, “Behind the Lines”, narrated from the
+    sourced chapter.
+  poster: video-poster
+  captions: media/francisco-espoz-y-mina/video.en.vtt
+  transcript: >-
+    On 29 March 1810 French troops surprised Navarrese guerrillas at Labiano and captured their
+    leader, Javier Mina. His uncle Francisco Espoz escaped with six men. They chose him as chief,
+    though he had never commanded. Soon some 400 more followed. To pay and feed his men without
+    plundering, he set up customs posts, collected taxes and tithes, and ran hospitals and courts.
+    On 25 May 1811 he ambushed a French convoy in the Arlabán pass, each man with a single
+    cartridge. Around 1,000 Spanish and British prisoners were freed. That order rested on coercion.
+    Priests and mayors were made to inform for him, and the war was brutal on both sides. Guerrillas
+    alone did not drive out the French. Vitoria, the decisive victory of 1813, was won by
+    Wellington’s allied army, with Espoz pinning down French forces. Peace brought no reward. In
+    1814 he marched on Pamplona in a failed coup. His officers refused to follow; he fled to France.
+  durationSec: 81
   aiGenerated: true
-  tool: Higgsfield
+  tool: Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)
+
+storyLoops:
+  - chapter: challenge
+    file: media/francisco-espoz-y-mina/loop-challenge
+    alt: >-
+      Painted animation of seven Navarrese countrymen with muskets on a grassy hillside above a
+      stone village, six of them facing a sturdy man in a brown jacket, red sash and dark cloak as
+      the wind moves their clothes.
+  - chapter: odds
+    file: media/francisco-espoz-y-mina/loop-odds
+    alt: >-
+      Painted animation of a guerrilla customs post on a mountain road, where a clerk at a wooden
+      table writes in a ledger beside stacks of coins as a muleteer pays, a mule train waits and
+      armed guerrillas in red sashes stand by.
+  - chapter: moment
+    file: media/francisco-espoz-y-mina/loop-moment
+    alt: >-
+      Painted animation of guerrillas with bayoneted muskets hidden among rocks and ferns on both
+      slopes of a wooded pass before dawn, watching an empty road while lantern lights approach far
+      down the valley.
+  - chapter: legacy
+    file: media/francisco-espoz-y-mina/loop-legacy
+    alt: >-
+      Painted animation of a night road under the moon, where a bareheaded commander in a dark
+      greatcoat watches three officers walk away with a lantern while his soldiers stand silent, a
+      low bastioned citadel on the horizon.
 
 comic:
   status: draft
@@ -262,6 +303,19 @@ sources:
     notes: Not consulted directly. Cited through the RAH biography, which warns that its casualty figures should be read with caution.
 
 media:
+  - id: video-poster
+    file: video-poster.jpg
+    alt: 'Painted frame from the AI-generated film Behind the Lines'
+    kind: ai-generated
+    title: 'Behind the Lines (film and story-mode loops)'
+    creator: 'Legends of Spain, made with Higgsfield (Nano Banana, Kling 3.0, Seedance 2.5, Seed Audio, ElevenLabs Music)'
+    date: '2026'
+    license: AI-generated; CC BY-SA 4.0 where rights exist
+    attribution: Legends of Spain. AI-generated historical dramatization, not a likeness.
+    notes: >-
+      Generated from the approved script (production/francisco-espoz-y-mina/video-script.md) with
+      the shared pipeline; every still checked for anachronisms before animation. Log:
+      production/francisco-espoz-y-mina/film/README.md.
   - id: portrait
     file: portrait.jpg
     alt: Bust-length oil portrait of Francisco Espoz y Mina in military uniform

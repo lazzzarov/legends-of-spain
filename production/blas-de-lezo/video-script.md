@@ -1,6 +1,6 @@
 # Video script — Blas de Lezo: "The City That Would Not Fall"
 
-- **Status:** draft, awaiting the editor's approval. No footage is generated before approval.
+- **Status:** approved by the editor; film made (see film/README.md).
 - **Length:** 60 s target (45–90 s allowed) · 16:9 master, 9:16 social cut.
 - **Voice:** English, third person, one narrator for the whole series. No invented dialogue.
 - **Look:** painted chronicle (animated oil painting and engraving, not photoreal). See `docs/PLAN_V2.md`.

@@ -1,0 +1,119 @@
+{
+  "name": "Francisco Javier Balmis",
+  "title": "Arm to Arm",
+  "poster": {
+    "beat": 3
+  },
+  "beats": [
+    {
+      "place": "",
+      "narration": "In 1803 a smallpox vaccine existed, but attempts to ship it in sealed glass had failed.",
+      "shots": [
+        [
+          "1",
+          8.0
+        ]
+      ]
+    },
+    {
+      "place": "The plan · June 1803",
+      "narration": "Francisco Javier Balmis, a surgeon from Alicante, had not invented it. His idea was to move it alive, from arm to arm, in children.",
+      "shots": [
+        [
+          "2",
+          5.8
+        ],
+        [
+          "21",
+          6.0
+        ]
+      ]
+    },
+    {
+      "place": "A Coruña · 30 November 1803",
+      "narration": "On 30 November the María Pita left A Coruña with 22 foundling boys aged three to nine. Nobody asked their consent. Isabel Zendal cared for them.",
+      "shots": [
+        [
+          "3",
+          8.0
+        ],
+        [
+          "31",
+          7.0
+        ]
+      ]
+    },
+    {
+      "place": "Caracas · 8 May 1804",
+      "narration": "Nearing Venezuela, only one child still carried live vaccine. In Caracas it took hold and the expedition split. José Salvany led a team south and died in Cochabamba in 1810.",
+      "shots": [
+        [
+          "4",
+          8.0
+        ],
+        [
+          "41",
+          7.0
+        ]
+      ]
+    },
+    {
+      "place": "Manila · 15 April 1805",
+      "narration": "Balmis went on through Mexico and crossed the Pacific with 26 Mexican children, reaching Manila in April 1805.",
+      "shots": [
+        [
+          "5",
+          10.0
+        ]
+      ]
+    },
+    {
+      "place": "Mexico City",
+      "narration": "The children paid a price. The Galician boys were left in a Mexico City poorhouse and never returned to Spain. Balmis protested that promises to them were not kept.",
+      "shots": [
+        [
+          "6",
+          6.0
+        ],
+        [
+          "61",
+          6.0
+        ]
+      ]
+    },
+    {
+      "place": "",
+      "narration": "Vaccination boards kept the vaccine alive. The expedition belonged to many: Zendal, Salvany, Balmis and the children.",
+      "shots": [
+        [
+          "7",
+          6.0
+        ],
+        [
+          "71",
+          5.0
+        ]
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "chapter": "challenge",
+      "shot": "1",
+      "start": 0.5,
+      "alt": "Painted animation of an open wooden chest lined with straw holding small sealed glass plates and wax-stoppered glass vials beside a candle, with an old world map marked with dotted sea routes on the wall behind."
+    },
+    {
+      "chapter": "odds",
+      "shot": "3",
+      "start": 0,
+      "alt": "Painted animation of a line of small boys in grey coats and caps walking up a gangway onto a three-masted ship at a stone quay on a grey morning, while a woman in a white cap and brown shawl holds the youngest boy by the hand."
+    },
+    {
+      "chapter": "moment",
+      "shot": "5",
+      "start": 0,
+      "alt": "Painted animation of a lone sailing ship on a wide sunlit ocean above an engraving-style cutaway of its cramped hold, where small boys rest on blankets among barrels, sacks and coils of rope."
+    }
+  ]
+}
