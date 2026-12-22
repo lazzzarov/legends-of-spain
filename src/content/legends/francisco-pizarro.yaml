@@ -164,6 +164,9 @@ video:
   status: published
   provider: youtube
   src: nR164k84S80
+  vertical:
+    src: media/francisco-pizarro/film-9x16.mp4
+    poster: media/francisco-pizarro/film-9x16.jpg
   description: >-
     A 78-second AI-generated historical dramatization, “The Square at Cajamarca”, narrated from the
     sourced chapter.

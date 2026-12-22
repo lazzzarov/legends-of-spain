@@ -159,6 +159,9 @@ video:
   status: published
   provider: youtube
   src: ZJOKrDswDl8
+  vertical:
+    src: media/francisco-de-sarmiento/film-9x16.mp4
+    poster: media/francisco-de-sarmiento/film-9x16.jpg
   description: >-
     A 70-second AI-generated historical dramatization, “The Offer at Castelnuovo”, narrated from the
     sourced chapter.

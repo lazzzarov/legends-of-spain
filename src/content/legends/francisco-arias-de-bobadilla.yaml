@@ -148,6 +148,9 @@ video:
   status: published
   provider: youtube
   src: XbQaWZYBjbQ
+  vertical:
+    src: media/francisco-arias-de-bobadilla/film-9x16.mp4
+    poster: media/francisco-arias-de-bobadilla/film-9x16.jpg
   description: >-
     A 78-second AI-generated historical dramatization, “The Night the Water Froze”, narrated from
     the sourced chapter.

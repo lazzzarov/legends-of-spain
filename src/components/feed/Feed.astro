@@ -1,0 +1,510 @@
+---
+import type { LegendEntry } from '../../lib/content';
+import { legendPath, withBase } from '../../lib/paths';
+import { CATEGORY_LABEL } from '../../i18n/en';
+
+/**
+ * The phone home: one legend per screen, in timeline order, each playing its self-hosted
+ * vertical film (AI-generated, labelled). Swipe or scroll to move on; "Dive in" opens the page.
+ * Works without JavaScript (native players, scroll-snap); src/scripts/feed.ts adds autoplay
+ * on the visible screen only, sound, captions drawn above the text, the moment sheet and effects.
+ * Hidden from 768px up, where the sea chart and story mode stay the home page.
+ */
+interface Props {
+  legends: LegendEntry[];
+  start: number;
+  end: number;
+}
+const { legends, start, end } = Astro.props;
+const span = end - start;
+const clock = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '');
+const total = legends.length;
+---
+
+<div class="feed" data-feed aria-label="Legends of Spain, one film per screen" role="region">
+  <h1 class="sr-only">Who came first?</h1>
+  <div class="feed-top" aria-hidden="false">
+    <a href={withBase()} class="font-display text-[21px] text-parchment no-underline">Legends of Spain</a>
+    <span class="feed-count font-ui" data-feed-count aria-live="polite">1 / {total}</span>
+    <a href={withBase('legends/')} class="feed-icon" aria-label="All legends">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+    </a>
+  </div>
+
+  <div class="feed-track" data-feed-track tabindex="0" aria-label="Swipe up or press the down arrow for the next legend">
+    {legends.map((legend, i) => {
+      const d = legend.data;
+      const v = d.video?.status === 'published' ? d.video : undefined;
+      const vertical = v?.vertical;
+      const year = d.keyEvent?.year ?? d.dates.born.year;
+      const pos = (((year - start) / span) * 100).toFixed(1);
+      const era = `${year} · ${d.categories.map((c) => CATEGORY_LABEL[c]).join(' · ')}`;
+      return (
+        <section
+          class="feed-slide"
+          data-feed-slide
+          data-slug={legend.id}
+          id={`feed-${legend.id}`}
+          aria-label={`${i + 1} of ${total}: ${d.name.display}`}
+        >
+          {vertical ? (
+            <video
+              class="feed-video"
+              data-feed-video
+              src={withBase(vertical.src)}
+              poster={withBase(vertical.poster)}
+              preload="none"
+              playsinline
+              controls
+              aria-label={`Film: ${d.name.display}, an AI-generated historical dramatization`}
+            >
+              {v?.captions && <track kind="captions" src={withBase(v.captions)} srclang="en" label="English" />}
+            </video>
+          ) : (
+            <div class="feed-video bg-umber" />
+          )}
+          <div class="feed-scrim" aria-hidden="true" />
+          <button type="button" class="feed-tap" data-feed-tap aria-label="Pause or play the film" hidden />
+
+          <div class="feed-rail">
+            <button type="button" class="feed-btn" data-feed-sound aria-pressed="false" hidden>
+              <span class="feed-round">
+                <svg class="sound-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M17 9l5 6M22 9l-5 6"></path></svg>
+                <svg class="sound-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"></path></svg>
+              </span>
+              <span data-feed-sound-label>Sound</span>
+            </button>
+            <button type="button" class="feed-btn" data-feed-moment aria-haspopup="dialog">
+              <span class="feed-round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"></path><path d="M12 6v13.5"></path></svg>
+              </span>
+              Moment
+            </button>
+            <button type="button" class="feed-btn" data-feed-share data-url={legendPath(legend.id)} data-title={d.name.display} hidden>
+              <span class="feed-round">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 8l5-5 5 5"></path><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>
+              </span>
+              <span data-feed-share-label>Share</span>
+            </button>
+          </div>
+
+          <div class="feed-text">
+            <p class="feed-caption font-ui" data-feed-caption aria-hidden="true"></p>
+            <p class="feed-era font-ui" data-feed-rise>{era}</p>
+            <h2 class="feed-name font-display" data-feed-name>
+              {d.name.display.split(' ').map((w) => (<><span class="feed-word">{w}</span> </>))}
+            </h2>
+            <p class="feed-tagline font-serif" data-feed-rise>{d.tagline}</p>
+            <div class="feed-actions font-ui" data-feed-rise>
+              {vertical && (
+                <button type="button" class="feed-watch" data-feed-watch hidden>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg>
+                  <span class="feed-shimmer">Watch with sound · {clock(v?.durationSec)}</span>
+                </button>
+              )}
+              <a href={legendPath(legend.id)} class="feed-dive">
+                Dive in
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </a>
+            </div>
+            <p class="feed-ai font-ui">AI-generated historical dramatization</p>
+          </div>
+
+          <div class="feed-progress" aria-hidden="true"><span data-feed-progress></span></div>
+          <div class="feed-timeline font-ui" aria-hidden="true">
+            <div class="feed-line"><span style={`width:${pos}%`}></span><i style={`left:${pos}%`}></i></div>
+            <div class="feed-ticks"><span>{start}</span><span class="feed-event">{d.keyEvent ? `${d.keyEvent.year} · ${d.keyEvent.label}` : year}</span><span>{end}</span></div>
+          </div>
+          {i === 0 && (
+            <p class="feed-hint font-ui" data-feed-hint aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 15l6-6 6 6"></path></svg>
+              Swipe up for the next legend
+            </p>
+          )}
+
+          <dialog class="feed-sheet" data-feed-sheet aria-labelledby={`moment-${legend.id}`}>
+            <div class="feed-grip" aria-hidden="true"></div>
+            <p id={`moment-${legend.id}`} class="eyebrow m-0">The moment · {d.name.display}</p>
+            <p class="m-0 font-display text-[20px] leading-[1.45] text-ink">{d.hook}</p>
+            <a href={legendPath(legend.id)} class="feed-sheet-cta font-ui">Read the full story</a>
+            <form method="dialog"><button class="feed-sheet-close font-ui" aria-label="Close">Close</button></form>
+          </dialog>
+        </section>
+      );
+    })}
+
+    <section class="feed-slide feed-end" data-feed-slide data-slug="" aria-label="End of the book">
+      <div class="flex flex-col items-center gap-5 px-8 text-center">
+        <p class="eyebrow m-0 text-mist">The end of the book, for now</p>
+        <p class="m-0 font-display text-[34px] leading-tight text-parchment">That's all {total} legends</p>
+        <a href={withBase('legends/')} class="feed-dive">All legends</a>
+        <a href={withBase('#feed-off')} class="feed-dive" data-feed-chart>The sea chart and story mode</a>
+        <a href={withBase('why/')} class="feed-dive">Why we tell these stories</a>
+        <a href={withBase('credits/')} class="font-ui text-sm text-mist">Credits and licences</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<style>
+  .feed {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    :global(html:not(.feed-off)) .feed {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: #0b0a08;
+      color: #f3ebdd;
+    }
+    :global(html:not(.feed-off) body) {
+      overflow: hidden;
+    }
+  }
+  .feed-top {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: max(10px, env(safe-area-inset-top)) 12px 0 18px;
+    height: 56px;
+    background: linear-gradient(to bottom, rgb(11 10 8 / 0.7), transparent);
+  }
+  .feed-count {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgb(11 10 8 / 0.5);
+    margin-left: auto;
+  }
+  .feed-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: #f3ebdd;
+  }
+  .feed-track {
+    height: 100%;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    outline: none;
+  }
+  .feed-track::-webkit-scrollbar {
+    display: none;
+  }
+  .feed-slide {
+    position: relative;
+    height: 100svh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  .feed-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #0b0a08;
+  }
+  .feed-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to top, rgb(11 10 8 / 0.95) 0%, rgb(11 10 8 / 0.7) 32%, transparent 58%);
+  }
+  .feed-tap {
+    position: absolute;
+    inset: 56px 0 45%;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  .feed-rail {
+    position: absolute;
+    right: 8px;
+    bottom: calc(232px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 2;
+  }
+  .feed-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font: 600 11px var(--font-ui);
+    color: #f3ebdd;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    min-width: 52px;
+  }
+  .feed-round {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgb(243 235 221 / 0.16);
+    backdrop-filter: blur(8px);
+  }
+  [data-feed-sound] .sound-on,
+  [data-feed-sound][aria-pressed='true'] .sound-off {
+    display: none;
+  }
+  [data-feed-sound][aria-pressed='true'] .sound-on {
+    display: block;
+  }
+  .feed-caption {
+    margin: 0 0 6px;
+    align-self: flex-start;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgb(11 10 8 / 0.55);
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 500;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
+    pointer-events: none;
+  }
+  .feed-caption:empty {
+    display: none;
+  }
+  .feed-text {
+    position: absolute;
+    left: 18px;
+    right: 72px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 2;
+  }
+  .feed-era {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #e9c46a;
+  }
+  .feed-name {
+    margin: 0;
+    font-weight: 400;
+    font-size: clamp(34px, 10vw, 44px);
+    line-height: 1.02;
+  }
+  .feed-word {
+    display: inline-block;
+  }
+  .feed-tagline {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+    color: rgb(243 235 221 / 0.9);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .feed-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .feed-watch,
+  .feed-dive {
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font: 600 14px var(--font-ui);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .feed-watch {
+    background: #e9c46a;
+    color: #2a1d06;
+    border: 0;
+  }
+  .feed-dive {
+    color: #f3ebdd;
+    border: 1.5px solid rgb(243 235 221 / 0.6);
+    background: rgb(11 10 8 / 0.25);
+  }
+  .feed-ai {
+    margin: 0;
+    font-size: 11px;
+    color: rgb(243 235 221 / 0.7);
+  }
+  .feed-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: rgb(243 235 221 / 0.15);
+  }
+  .feed-progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #f3ebdd;
+  }
+  .feed-timeline {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    font-size: 11px;
+    color: rgb(243 235 221 / 0.7);
+  }
+  .feed-line {
+    position: relative;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(243 235 221 / 0.25);
+  }
+  .feed-line span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: #e9c46a;
+    border-radius: 2px;
+  }
+  .feed-line i {
+    position: absolute;
+    top: -5px;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: #e9c46a;
+    box-shadow: 0 0 0 4px rgb(233 196 106 / 0.25);
+  }
+  .feed-ticks {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 9px;
+  }
+  .feed-event {
+    color: #e9c46a;
+    font-weight: 600;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .feed-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(56px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font-size: 11px;
+    color: rgb(243 235 221 / 0.75);
+    pointer-events: none;
+  }
+  .feed-end {
+    background: #0b0a08;
+  }
+  .feed-sheet {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+    border-radius: 22px 22px 0 0;
+    padding: 12px 22px calc(26px + env(safe-area-inset-bottom));
+    background: #f7f1e6;
+    color: #231f1c;
+  }
+  .feed-sheet[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .feed-sheet::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+  .feed-grip {
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    background: #cdbfa6;
+    align-self: center;
+  }
+  .feed-sheet-cta {
+    height: 48px;
+    border-radius: 999px;
+    background: #231f1c;
+    color: #f7f1e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .feed-sheet-close {
+    width: 100%;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: #5a3a22;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .feed-shimmer {
+      background: linear-gradient(110deg, #2a1d06 42%, #8a6418 50%, #2a1d06 58%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: feed-shimmer 2.8s linear infinite;
+    }
+    .feed-sheet[open] {
+      animation: feed-up 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .feed-hint {
+      animation: feed-bob 1.6s ease-in-out infinite;
+    }
+  }
+  @keyframes feed-shimmer {
+    from {
+      background-position: 120% 0;
+    }
+    to {
+      background-position: -120% 0;
+    }
+  }
+  @keyframes feed-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes feed-bob {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+</style>

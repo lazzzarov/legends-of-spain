@@ -159,6 +159,9 @@ video:
   status: published
   provider: youtube
   src: Rr9LsF7OefE
+  vertical:
+    src: media/francisco-javier-balmis/film-9x16.mp4
+    poster: media/francisco-javier-balmis/film-9x16.jpg
   description: >-
     A 79-second AI-generated historical dramatization, “Arm to Arm”, narrated from the sourced
     chapter.

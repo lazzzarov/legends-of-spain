@@ -134,6 +134,8 @@ if (stage) {
   }
 
   function syncHash(push: boolean) {
+    // On the timeline, leave the phone feed's own addresses (#feed-<slug>, #feed-off) alone.
+    if (!position && location.hash.startsWith('#feed')) return;
     const hash = position
       ? storyHash({ slug: decks[position.deck]!.dataset.deck!, slide: position.slide })
       : '';

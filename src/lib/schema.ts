@@ -118,6 +118,13 @@ export const videoSchema = z
     transcript: z.string().optional(),
     description: z.string().min(1),
     durationSec: z.number().int().positive().optional(),
+    /** Self-hosted 9:16 cut for phones (paths under public/), built by `film.py vertical`. */
+    vertical: z
+      .object({
+        src: z.string().regex(/^media\/[\w-]+\/[\w.-]+\.mp4$/),
+        poster: z.string().regex(/^media\/[\w-]+\/[\w.-]+\.jpg$/),
+      })
+      .optional(),
     aiGenerated: z.literal(true),
     tool: z.string().optional(),
   })

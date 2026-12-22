@@ -36,7 +36,33 @@ const minutes = video.durationSec
   <SectionHeading id="video">
     The Story in {video.durationSec ? `${video.durationSec} Seconds` : 'Brief'}
   </SectionHeading>
-  <div class="relative aspect-video overflow-hidden border border-ink bg-gradient-to-b from-[#2a1d14] via-umber to-burnt">
+  {video.vertical && (
+    <div class="relative mx-auto aspect-[9/16] max-h-[82svh] overflow-hidden border border-ink bg-ink md:hidden">
+      <video
+        class="absolute inset-0 h-full w-full object-cover"
+        controls
+        preload="none"
+        playsinline
+        poster={withBase(video.vertical.poster)}
+        aria-label={title}
+        data-vertical-film
+      >
+        <source src={withBase(video.vertical.src)} type="video/mp4" />
+        {video.captions && (
+          <track kind="captions" src={withBase(video.captions)} srclang="en" label="English" default />
+        )}
+      </video>
+      <span class="pointer-events-none absolute top-3 left-3 bg-burgundy px-2.5 py-1 font-ui text-[11px] font-semibold tracking-[0.08em] text-parchment uppercase">
+        AI-generated historical dramatization
+      </span>
+    </div>
+  )}
+  <div
+    class:list={[
+      'relative aspect-video overflow-hidden border border-ink bg-gradient-to-b from-[#2a1d14] via-umber to-burnt',
+      video.vertical && 'hidden md:block',
+    ]}
+  >
     {video.provider === 'youtube' ? (
       <button
         type="button"
@@ -92,8 +118,12 @@ const minutes = video.durationSec
   <p class="mt-3 mb-0 text-base leading-relaxed">{video.description}</p>
   <p class="mt-1 mb-0 font-ui text-xs text-burnt">
     Captions available · no autoplay{video.tool && ` · made with ${video.tool}`}
-    {video.provider === 'youtube' &&
-      ' · loads from YouTube (privacy-enhanced mode) only when you press play'}
+    {video.vertical && <span class="md:hidden"> · vertical cut for phones, served from this site</span>}
+    {video.provider === 'youtube' && (
+      <span class:list={[video.vertical && 'hidden md:inline']}>
+        {' · loads from YouTube (privacy-enhanced mode) only when you press play'}
+      </span>
+    )}
   </p>
   <details class="mt-3 border-t border-dashed border-caramel pt-2">
     <summary class="inline-flex min-h-11 cursor-pointer items-center font-sc text-[17px] text-burgundy">

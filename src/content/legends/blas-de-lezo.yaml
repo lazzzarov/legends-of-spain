@@ -149,6 +149,9 @@ video:
   status: published
   provider: youtube
   src: eg8Sm_mCWVM
+  vertical:
+    src: media/blas-de-lezo/film-9x16.mp4
+    poster: media/blas-de-lezo/film-9x16.jpg
   description: >-
     A 79-second AI-generated historical dramatization, “The City That Would Not Fall”, narrated from
     the sourced chapter.

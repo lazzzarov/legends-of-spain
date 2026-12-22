@@ -170,6 +170,9 @@ video:
   status: published
   provider: youtube
   src: B535vENcm7g
+  vertical:
+    src: media/hernan-cortes/film-9x16.mp4
+    poster: media/hernan-cortes/film-9x16.jpg
   description: >-
     An 82-second AI-generated historical dramatization, “Many Hands”, narrated from the sourced
     chapter.

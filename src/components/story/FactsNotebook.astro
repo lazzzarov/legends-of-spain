@@ -24,7 +24,7 @@ const { facts, cite } = Astro.props;
           {f.label}
         </dt>
         <dd class="order-1 m-0 font-display text-[clamp(2.5rem,5vw,3.5rem)] leading-none text-umber">
-          {f.value}
+          {/^\d{2,6}$/.test(f.value) ? <span data-countup={f.value}>{f.value}</span> : f.value}
           {f.unit && <span class="text-2xl"> {f.unit}</span>}
         </dd>
         <dd class="order-3 m-0 text-[15px] leading-normal">
@@ -38,3 +38,21 @@ const { facts, cite } = Astro.props;
     ))}
   </dl>
 </section>
+
+<script>
+  // Whole-number facts count up once as they come into view (skipped with reduced motion).
+  import { animate, inView } from 'motion';
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const el of document.querySelectorAll<HTMLElement>('[data-countup]')) {
+      const target = Number(el.dataset.countup);
+      inView(el, () => {
+        animate(0, target, {
+          duration: Math.min(1.8, 0.6 + target / 200),
+          ease: [0.2, 0.7, 0.2, 1],
+          onUpdate: (v) => (el.textContent = String(Math.round(v))),
+        });
+      });
+    }
+  }
+</script>

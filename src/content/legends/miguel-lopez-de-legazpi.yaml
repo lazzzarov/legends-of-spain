@@ -152,6 +152,9 @@ video:
   status: published
   provider: youtube
   src: mvAZu_zAa4M
+  vertical:
+    src: media/miguel-lopez-de-legazpi/film-9x16.mp4
+    poster: media/miguel-lopez-de-legazpi/film-9x16.jpg
   description: >-
     A 75-second AI-generated historical dramatization, “The Sealed Orders”, narrated from the
     sourced chapter.

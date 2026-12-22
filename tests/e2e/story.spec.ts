@@ -29,7 +29,9 @@ test.describe('Elcano story page (build with drafts)', () => {
 
   test('shows the published film behind a click-to-load player, labelled as AI', async ({
     page,
+    isMobile,
   }) => {
+    test.skip(isMobile, 'Phones get the self-hosted vertical cut instead (see feed.spec.ts).');
     const youtube: string[] = [];
     await page.route(/youtube/, (route) => {
       youtube.push(route.request().url());

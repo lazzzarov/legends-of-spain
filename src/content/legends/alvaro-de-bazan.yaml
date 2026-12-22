@@ -152,6 +152,9 @@ video:
   status: published
   provider: youtube
   src: WAXYnnFynRs
+  vertical:
+    src: media/alvaro-de-bazan/film-9x16.mp4
+    poster: media/alvaro-de-bazan/film-9x16.jpg
   description: >-
     A 77-second AI-generated historical dramatization, “From the Sea”, narrated from the sourced
     chapter.

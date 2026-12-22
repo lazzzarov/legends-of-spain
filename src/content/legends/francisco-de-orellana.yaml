@@ -160,6 +160,9 @@ video:
   status: published
   provider: youtube
   src: ClyhRsKmfkU
+  vertical:
+    src: media/francisco-de-orellana/film-9x16.mp4
+    poster: media/francisco-de-orellana/film-9x16.jpg
   description: >-
     A 69-second AI-generated historical dramatization, “The River Will Not Let Us Go”, narrated from
     the sourced chapter.

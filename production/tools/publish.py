@@ -25,11 +25,17 @@ def publish(slug, video_id):
     # Drop the "published once the editor uploads it" comment and any earlier provider/src.
     block = re.sub(r"\n  #[^\n]*", "", block)
     block = re.sub(r"\n  (provider|src):[^\n]*", "", block)
+    block = re.sub(r"\n  vertical:\n(    [^\n]*\n?)+", "\n", block).replace("\n\n", "\n")
     block, n = re.subn(r"\n  status: [\w-]+", f"\n  status: published\n  provider: youtube\n  src: {video_id}", block, count=1)
     if n != 1:
         raise SystemExit(f"{slug}: no status line in the video block")
+    if (ROOT / "public" / "media" / slug / "film-9x16.mp4").exists():
+        block = block.replace(
+            f"\n  src: {video_id}",
+            f"\n  src: {video_id}\n  vertical:\n    src: media/{slug}/film-9x16.mp4\n    poster: media/{slug}/film-9x16.jpg",
+            1)
     path.write_text(text[:start] + block + text[end:], encoding="utf-8", newline="\n")
-    print(f"{slug}: published as {video_id}")
+    print(f"{slug}: published as {video_id}" + (" + vertical" if "vertical:" in block else ""))
 
 
 if __name__ == "__main__":

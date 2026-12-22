@@ -69,9 +69,11 @@ const sections = [
   d.places.length > 0 && { id: 'places', label: 'Places to Visit' },
   d.sources.length > 0 && { id: 'sources', label: 'Sources' },
 ].filter((s): s is { id: string; label: string } => Boolean(s));
+const lead = sections.filter((s) => s.id === 'video' || s.id === 'facts');
 const tocItems = [
+  ...lead,
   ...d.chapters.map((c) => ({ id: c.key, label: `${CHAPTER_NUMERAL[c.key]} · ${c.title}` })),
-  ...sections,
+  ...sections.filter((s) => !lead.includes(s)),
 ];
 
 const description = d.seo?.description ?? d.tagline;
@@ -133,6 +135,16 @@ const jsonLd = JSON.stringify(legendJsonLd(legend.id, d, Astro.site!));
     </aside>
 
     <article class="flex min-w-0 flex-[999_1_600px] flex-col gap-14" data-story>
+      {/* Film first, then the key facts, then the full story (2026 redesign). */}
+      {video && (
+        <VideoPlayer
+          slug={legend.id}
+          name={d.name.display}
+          video={video}
+          poster={video.poster ? mediaById.get(video.poster) : undefined}
+        />
+      )}
+      {d.facts.length > 0 && <FactsNotebook facts={d.facts} cite={cite} />}
       <section aria-labelledby="story-title" class="panel flex flex-col gap-9 p-6 sm:p-12">
         <h2 id="story-title" class="sr-only">
           The story
@@ -145,15 +157,6 @@ const jsonLd = JSON.stringify(legendJsonLd(legend.id, d, Astro.site!));
         ))}
       </section>
 
-      {video && (
-        <VideoPlayer
-          slug={legend.id}
-          name={d.name.display}
-          video={video}
-          poster={video.poster ? mediaById.get(video.poster) : undefined}
-        />
-      )}
-      {d.facts.length > 0 && <FactsNotebook facts={d.facts} cite={cite} />}
       {comic && <ComicViewer slug={legend.id} comic={comic} media={d.media} />}
       {d.movie && <MovieSection movie={d.movie} cite={cite} />}
 

@@ -162,6 +162,9 @@ video:
   status: published
   provider: youtube
   src: TwOeE1V575s
+  vertical:
+    src: media/bernardino-de-sahagun/film-9x16.mp4
+    poster: media/bernardino-de-sahagun/film-9x16.jpg
   description: >-
     A 77-second AI-generated historical dramatization, “The Twelve Books”, narrated from the sourced
     chapter.

@@ -16,13 +16,15 @@ const legends = readdirSync(join(import.meta.dirname, '../../src/content/legends
 const first = legends[0]!;
 const second = legends[1]!;
 const total = legends.length + 1;
+// Phones open on the film feed; #feed-off shows the sea chart and story mode on every screen.
+const HOME = './#feed-off';
 
 const bar = (page: Page) => page.locator('[data-story-bar]');
 const visibleSlide = (page: Page) => page.locator('[data-slide]:not([hidden])');
 
 test.describe('home timeline (step 1)', () => {
   test('shows every legend in order of their defining moment, on one screen', async ({ page }) => {
-    await page.goto('./');
+    await page.goto(HOME);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Who came first?');
     const stops = page.locator('[data-stop]');
     await expect(stops).toHaveCount(legends.length);
@@ -38,7 +40,8 @@ test.describe('home timeline (step 1)', () => {
     await expect(bar(page)).toContainText(`1 / ${total}`);
   });
 
-  test('without JavaScript, faces are plain links to the legends', async ({ browser }) => {
+  test('without JavaScript, faces are plain links to the legends', async ({ browser, isMobile }) => {
+    test.skip(isMobile, 'Phones get the film feed (see feed.spec.ts).');
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto('http://localhost:4400/legends-of-spain/');
@@ -51,7 +54,7 @@ test.describe('home timeline (step 1)', () => {
 
   test('has no serious accessibility violations', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('./');
+    await page.goto(HOME);
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
@@ -62,7 +65,7 @@ test.describe('home timeline (step 1)', () => {
 
 test.describe('story mode', () => {
   test('Begin the story opens the first legend, plays, and pauses', async ({ page }) => {
-    await page.goto('./');
+    await page.goto(HOME);
     await page.getByRole('button', { name: /Begin the story/ }).click();
     await expect(page).toHaveURL(new RegExp(`#story/${first.slug}/1$`));
     await expect(visibleSlide(page)).toHaveCount(1);
@@ -109,7 +112,7 @@ test.describe('story mode', () => {
   });
 
   test('a face on the timeline opens that legend', async ({ page }) => {
-    await page.goto('./');
+    await page.goto(HOME);
     await page.locator(`[data-story-open="${second.slug}"]`).click();
     await expect(page).toHaveURL(new RegExp(`#story/${second.slug}/1$`));
     await expect(visibleSlide(page)).toContainText(second.data.tagline);
@@ -118,7 +121,7 @@ test.describe('story mode', () => {
   test('reduced motion: nothing advances on its own', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.clock.install();
-    await page.goto('./');
+    await page.goto(HOME);
     await page.getByRole('button', { name: /Begin the story/ }).click();
     await expect(bar(page)).not.toHaveAttribute('data-playing', '');
     await page.clock.runFor(60_000);
@@ -135,7 +138,7 @@ test.describe('story mode', () => {
   });
 
   test('Back leaves the story for the timeline', async ({ page }) => {
-    await page.goto('./');
+    await page.goto(HOME);
     await page.getByRole('button', { name: /Begin the story/ }).click();
     await expect(visibleSlide(page)).toHaveCount(1);
     await page.goBack();

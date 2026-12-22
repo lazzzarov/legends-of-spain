@@ -156,6 +156,9 @@ video:
   status: published
   provider: youtube
   src: tLahoCy6lZQ
+  vertical:
+    src: media/francisco-espoz-y-mina/film-9x16.mp4
+    poster: media/francisco-espoz-y-mina/film-9x16.jpg
   description: >-
     An 81-second AI-generated historical dramatization, “Behind the Lines”, narrated from the
     sourced chapter.

@@ -143,6 +143,9 @@ video:
   status: published
   provider: youtube
   src: 7hMVxYiByH8
+  vertical:
+    src: media/fadrique-de-toledo/film-9x16.mp4
+    poster: media/fadrique-de-toledo/film-9x16.jpg
   description: >-
     An 81-second AI-generated historical dramatization, “Two Crowns, One Fleet”, narrated from the
     sourced chapter.

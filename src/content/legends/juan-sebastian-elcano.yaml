@@ -157,6 +157,9 @@ video:
   status: published
   provider: youtube
   src: A44CwqPwLWk
+  vertical:
+    src: media/juan-sebastian-elcano/film-9x16.mp4
+    poster: media/juan-sebastian-elcano/film-9x16.jpg
   description: >-
     An 84-second dramatization of the homeward voyage: the decision at Tidore, the weeks off the
     Cape of Good Hope, the escape from Cape Verde and the Victoria’s arrival at Sanlúcar.
