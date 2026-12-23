@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import satori from 'satori';
 import sharp from 'sharp';
+import { compassSvg } from './logo';
 
 const require = createRequire(import.meta.url);
 const fontFile = (pkg: string, file: string) =>
@@ -66,22 +67,15 @@ export async function renderOgImage(card: OgCard): Promise<Buffer> {
       },
       [
         h('div', { display: 'flex', alignItems: 'center', gap: 18 }, [
-          h(
-            'div',
-            {
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 56,
-              height: 56,
-              borderRadius: 28,
-              background: '#6E1F2A',
-              color: '#F3E9D2',
-              fontFamily: 'FellSC',
-              fontSize: 24,
+          {
+            type: 'img',
+            props: {
+              src: `data:image/svg+xml;base64,${Buffer.from(compassSvg(64)).toString('base64')}`,
+              width: 64,
+              height: 64,
+              style: { width: 64, height: 64 },
             },
-            'LS',
-          ),
+          },
           h(
             'div',
             {

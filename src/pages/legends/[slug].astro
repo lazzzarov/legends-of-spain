@@ -2,11 +2,11 @@
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ComicViewer from '../../components/media/ComicViewer.astro';
-import Portrait from '../../components/media/Portrait.astro';
 import VideoPlayer from '../../components/media/VideoPlayer.astro';
 import SmallDivider from '../../components/ornaments/SmallDivider.astro';
 import Chapter from '../../components/story/Chapter.astro';
-import ChapterNav from '../../components/story/ChapterNav.astro';
+import LegendHero from '../../components/story/LegendHero.astro';
+import LegendTabs from '../../components/story/LegendTabs.astro';
 import FactsNotebook from '../../components/story/FactsNotebook.astro';
 import LegendOrHistory from '../../components/story/LegendOrHistory.astro';
 import MovieSection from '../../components/story/MovieSection.astro';
@@ -17,12 +17,13 @@ import StatusBanner from '../../components/story/StatusBanner.astro';
 import { buildCitationIndex } from '../../lib/citations';
 import { getLegends, type LegendEntry } from '../../lib/content';
 import { legendJsonLd } from '../../lib/jsonld';
-import { isVisible, lifespan, showDrafts } from '../../lib/legends';
+import { isVisible, showDrafts } from '../../lib/legends';
 import { legendPath, withBase } from '../../lib/paths';
 import StoryNavigator from '../../components/story/StoryNavigator.astro';
 import RelatedLegends from '../../components/story/RelatedLegends.astro';
 import TimelinePosition from '../../components/timeline/TimelinePosition.astro';
-import { CATEGORY_LABEL, CHAPTER_NUMERAL, VALUE_LABEL, centuryLabel } from '../../i18n/en';
+import { toTimeline } from '../../lib/timeline';
+import { CHAPTER_NUMERAL } from '../../i18n/en';
 
 export const getStaticPaths = (async () => {
   const legends = await getLegends();
@@ -78,6 +79,47 @@ const tocItems = [
 
 const description = d.seo?.description ?? d.tagline;
 const jsonLd = JSON.stringify(legendJsonLd(legend.id, d, Astro.site!));
+
+// Timeline order (by defining moment) for the hero's neighbours and position.
+const timeline = toTimeline(all);
+const at = timeline.findIndex((t) => t.slug === legend.id);
+const previousOnTimeline = at > 0 ? timeline[at - 1]!.legend : undefined;
+const nextOnTimeline = at >= 0 ? timeline[at + 1]?.legend : undefined;
+const position = at >= 0 ? { n: at + 1, total: timeline.length } : undefined;
+// The desktop tabs: film first, as the page reads.
+const tabs = [
+  video?.vertical && { id: 'film-top', label: 'Film' },
+  d.facts.length > 0 && { id: 'facts', label: 'Key facts' },
+  { id: 'story', label: 'Story' },
+  d.myths.length > 0 && { id: 'myths', label: 'Legend or history?' },
+  d.sources.length > 0 && { id: 'sources', label: 'Sources' },
+].filter((t): t is { id: string; label: string } => Boolean(t));
+const momentLoop = d.storyLoops.find((l) => l.chapter === 'moment') ?? d.storyLoops[0];
+// The historical portrait illustrates the first chapter that has no painted loop.
+const portraitChapter = d.chapters.find((c) => !d.storyLoops.some((l) => l.chapter === c.key))?.key;
+const nextLoop =
+  next.data.storyLoops.find((l) => l.chapter === 'moment') ?? next.data.storyLoops[0];
+const more = [
+  d.myths.length > 0 && {
+    id: 'myths',
+    title: 'Legend or history?',
+    note: `${d.myths.length} popular ${d.myths.length === 1 ? 'claim' : 'claims'} checked`,
+  },
+  { id: 'other-side', title: 'The other side', note: 'Who else was there' },
+  d.places.length > 0 && {
+    id: 'places',
+    title: 'Places on the map',
+    note: d.places
+      .slice(0, 3)
+      .map((pl) => pl.name)
+      .join(' · '),
+  },
+  d.sources.length > 0 && {
+    id: 'sources',
+    title: 'Sources',
+    note: `${d.sources.length} sources, cited inline`,
+  },
+].filter((m): m is { id: string; title: string; note: string } => Boolean(m));
 ---
 
 <BaseLayout
@@ -90,76 +132,18 @@ const jsonLd = JSON.stringify(legendJsonLd(legend.id, d, Astro.site!));
   <script slot="head" type="application/ld+json" is:inline set:html={jsonLd} />
   <StatusBanner status={d.review.status} />
 
-  {video?.vertical && (
-    <section id="film-top" aria-label={`Film: ${d.name.display}`} class="bg-[#0b0a08] md:hidden">
-      <div class="relative mx-auto aspect-[9/16] max-h-[80svh]">
-        <video
-          class="absolute inset-0 h-full w-full object-cover"
-          controls
-          muted
-          playsinline
-          preload="metadata"
-          poster={withBase(video.vertical.poster)}
-          aria-label={`${d.name.display}: AI-generated historical dramatization`}
-          data-vertical-film
-        >
-          <source src={withBase(video.vertical.src)} type="video/mp4" />
-          {video.captions && (
-            <track kind="captions" src={withBase(video.captions)} srclang="en" label="English" default />
-          )}
-        </video>
-        <span class="pointer-events-none absolute top-3 left-3 rounded bg-burgundy px-2.5 py-1 font-ui text-[11px] font-semibold tracking-[0.08em] text-parchment uppercase">
-          AI-generated historical dramatization
-        </span>
-      </div>
-    </section>
-  )}
-
-  <section class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-12 gap-y-8 px-4 pt-12 pb-10 sm:px-6 sm:pt-14">
-    <div class="order-2 w-full max-w-[380px] flex-[0_1_380px] md:order-none">
-      <Portrait slug={legend.id} name={d.name.display} media={portrait} loading="eager" />
-    </div>
-    <header class="flex min-w-0 flex-[1_1_480px] flex-col gap-4">
-      <p class="eyebrow m-0">
-        Chapter {d.order} of the Book · {lifespan(d.dates)}
-      </p>
-      <h1 class="m-0 font-display text-[clamp(2.75rem,6vw,5rem)] leading-none font-normal text-umber">
-        {d.name.display}
-      </h1>
-      <p class="m-0 font-display text-[clamp(1.375rem,2.4vw,1.875rem)] leading-snug text-burgundy italic">
-        {d.tagline}
-      </p>
-      <p class="m-0 max-w-[620px] text-lg leading-relaxed sm:text-[19px]">{d.hook}</p>
-      <ul
-        class="m-0 flex list-none flex-wrap gap-2 p-0 font-ui text-[13px]"
-        aria-label="At a glance"
-      >
-        {d.categories.map((c) => (
-          <li class="border border-sepia px-3 py-1.5 text-umber">{CATEGORY_LABEL[c]}</li>
-        ))}
-        <li class="border border-sepia px-3 py-1.5 text-umber">{centuryLabel(d.centuries)}</li>
-        <li class="bg-burgundy px-3 py-1.5 text-parchment">{VALUE_LABEL[d.values[0]!]}</li>
-        <li class="border border-sepia px-3 py-1.5 text-umber">{d.origin.place}</li>
-        <li class="px-1 py-1.5 text-burnt">2-minute read</li>
-      </ul>
-      {d.keyEvent && (
-        <p class="m-0">
-          <a href={withBase(`#story/${legend.id}`)} class="btn-primary text-lg" data-play-story>
-            Play the story <span aria-hidden="true">▸</span>
-          </a>
-        </p>
-      )}
-    </header>
-  </section>
+  <LegendHero
+    legend={legend}
+    position={position}
+    previous={previousOnTimeline}
+    next={nextOnTimeline}
+  />
 
   <StoryNavigator items={tocItems} />
+  <LegendTabs name={d.name.display} items={tabs} />
 
-  <div class="mx-auto flex max-w-6xl flex-wrap items-start gap-x-12 gap-y-8 px-4 pt-6 pb-8 sm:px-6 lg:pt-0">
-    <aside class="hidden flex-[0_0_220px] lg:block">
-      <ChapterNav chapters={d.chapters} sections={sections} />
-    </aside>
-
-    <article class="flex min-w-0 flex-[999_1_600px] flex-col gap-14" data-story>
+  <div class="mx-auto max-w-6xl px-4 pt-8 pb-8 sm:px-6 md:pt-16">
+    <article class="flex min-w-0 flex-col gap-14 md:gap-20" data-story>
       {/* Film first, then the key facts, then the full story (2026 redesign). */}
       {video && (
         <VideoPlayer
@@ -169,23 +153,83 @@ const jsonLd = JSON.stringify(legendJsonLd(legend.id, d, Astro.site!));
           poster={video.poster ? mediaById.get(video.poster) : undefined}
         />
       )}
-      {d.facts.length > 0 && <FactsNotebook facts={d.facts} cite={cite} />}
-      <section aria-labelledby="story-title" class="panel flex flex-col gap-9 p-6 sm:p-12">
-        <h2 id="story-title" class="sr-only">
-          The story
-        </h2>
+      {d.facts.length > 0 && (
+        <FactsNotebook
+          facts={d.facts}
+          cite={cite}
+          backdrop={momentLoop && withBase(`${momentLoop.file}.jpg`)}
+        />
+      )}
+      <section
+        id="story"
+        aria-labelledby="story-title"
+        class="panel flex scroll-mt-24 flex-col gap-9 p-6 sm:p-12 md:gap-20 md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+      >
+        <div class="sr-only md:not-sr-only md:-mb-6 md:flex md:items-baseline md:justify-between md:gap-6">
+          <h2
+            id="story-title"
+            class="m-0 font-display text-[34px] leading-tight font-normal text-umber sm:text-[38px]"
+          >
+            The Story
+          </h2>
+          <p class="m-0 font-ui text-sm text-burnt">
+            {d.chapters.length} chapters · 2 min · sources cited inline
+          </p>
+        </div>
         {d.chapters.map((c, i) => (
           <>
-            {i > 0 && <SmallDivider />}
+            {i > 0 && (
+              <div class="md:hidden">
+                <SmallDivider />
+              </div>
+            )}
             <Chapter
               chapter={c}
               citations={cite(c.sources)}
               first={i === 0}
+              index={i}
               loop={d.storyLoops.find((l) => l.chapter === c.key)}
+              portrait={
+                c.key === portraitChapter
+                  ? { slug: legend.id, name: d.name.display, media: portrait }
+                  : undefined
+              }
             />
           </>
         ))}
       </section>
+
+      {more.length > 0 && (
+        <nav aria-label="More about this legend" class="hidden md:block">
+          <ul class="m-0 grid list-none grid-cols-2 gap-4 p-0 lg:grid-cols-4" role="list">
+            {more.map((m) => (
+              <li>
+                <a
+                  href={`#${m.id}`}
+                  class="more-card flex h-[170px] flex-col justify-between rounded-[20px] border border-[#e3d8c4] bg-white p-6 text-ink no-underline"
+                >
+                  <span class="font-display text-[28px] leading-tight">{m.title}</span>
+                  <span class="flex items-center justify-between gap-3 font-ui text-sm text-burnt">
+                    <span class="line-clamp-2">{m.note}</span>
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#8a5a12"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       {comic && <ComicViewer slug={legend.id} comic={comic} media={d.media} />}
       {d.movie && <MovieSection movie={d.movie} cite={cite} />}
@@ -203,13 +247,43 @@ const jsonLd = JSON.stringify(legendJsonLd(legend.id, d, Astro.site!));
       {next.id !== legend.id && (
         <a
           href={legendPath(next.id)}
-          class="flex items-center justify-between gap-4 border border-umber bg-cream p-6 text-umber no-underline hover:shadow-lift"
+          class="next-banner relative block min-h-[260px] overflow-hidden rounded-[28px] bg-[#0b0a08] text-[#f3ebdd] no-underline md:min-h-[340px]"
         >
-          <span class="flex flex-col gap-1">
-            <span class="eyebrow">Turn the page</span>
-            <span class="font-display text-[32px] leading-tight">{next.data.name.display}</span>
+          {nextLoop && (
+            <img
+              src={withBase(`${nextLoop.file}.jpg`)}
+              alt=""
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+          )}
+          <span class="absolute inset-0 bg-[linear-gradient(90deg,rgb(11_10_8/0.92)_0%,rgb(11_10_8/0.45)_60%,rgb(11_10_8/0.15)_100%)]"></span>
+          <span class="absolute top-1/2 left-6 flex max-w-[640px] -translate-y-1/2 flex-col gap-2.5 pr-24 md:left-14">
+            <span class="font-ui text-[13px] font-semibold tracking-[0.08em] text-[#e9c46a] uppercase">
+              Turn the page{next.data.keyEvent && ` · ${next.data.keyEvent.year}`}
+            </span>
+            <span class="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-none">
+              {next.data.name.display}
+            </span>
+            <span class="text-[17px] text-[#f3ebdd]/85 md:text-lg">{next.data.tagline}</span>
+            <span class="mt-1 font-ui text-sm font-semibold text-[#e9c46a]">Next chapter →</span>
           </span>
-          <span class="font-sc text-[22px] text-burgundy">Next chapter →</span>
+          <span
+            class="absolute top-1/2 right-6 hidden size-21 -translate-y-1/2 place-items-center rounded-full bg-[#e9c46a] md:right-14 md:grid"
+            aria-hidden="true"
+          >
+            <svg
+              width="30"
+              height="30"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#2a1d06"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </span>
         </a>
       )}
       <p class="m-0 font-ui text-sm">
@@ -219,23 +293,22 @@ const jsonLd = JSON.stringify(legendJsonLd(legend.id, d, Astro.site!));
   </div>
 </BaseLayout>
 
-<script>
-  // Phones: the film at the top starts muted as soon as it is on screen, like the feed
-  // (never with reduced motion or data saving); the native controls turn the sound on.
-  import { inView } from 'motion';
-
-  type NetInfo = { saveData?: boolean };
-  const film = document.querySelector<HTMLVideoElement>('#film-top [data-vertical-film]');
-  const saveData = Boolean((navigator as Navigator & { connection?: NetInfo }).connection?.saveData);
-  if (
-    film &&
-    window.matchMedia('(max-width: 767px)').matches &&
-    !saveData &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    inView(film, () => {
-      void film.play().catch(() => {});
-      return () => film.pause();
-    }, { amount: 0.4 });
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .more-card {
+      transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+    }
+    .more-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgb(59 36 22 / 0.16);
+    }
+    .next-banner img {
+      transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .next-banner:hover img {
+      transform: scale(1.05);
+    }
   }
-</script>
+</style>

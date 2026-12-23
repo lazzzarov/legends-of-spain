@@ -1,5 +1,5 @@
 ---
-import WaxSeal from '../ornaments/WaxSeal.astro';
+import CompassMark from '../brand/CompassMark.astro';
 import { withBase } from '../../lib/paths';
 
 const links = [
@@ -10,13 +10,13 @@ const links = [
 const current = Astro.url.pathname;
 ---
 
-<header class="relative z-30 border-b-2 border-gold bg-umber text-parchment">
+<header class="relative z-30 border-b border-[#f3ebdd]/10 bg-[#0b0a08] text-parchment">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
     <a
       href={withBase()}
       class="flex items-center gap-3 text-parchment no-underline hover:text-mist"
     >
-      <WaxSeal />
+      <CompassMark size={34} />
       <span class="font-display text-2xl">Legends of Spain</span>
     </a>
     <nav aria-label="Main" class="hidden md:block">

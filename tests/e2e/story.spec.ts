@@ -27,26 +27,18 @@ test.describe('Elcano story page (build with drafts)', () => {
     await expect(page).toHaveURL(new RegExp(`#cite-legacy-${letter}$`));
   });
 
-  test('shows the published film behind a click-to-load player, labelled as AI', async ({
-    page,
-    isMobile,
-  }) => {
-    test.skip(isMobile, 'Phones get the self-hosted vertical cut instead (see feed.spec.ts).');
+  test('plays the film from this site and never contacts YouTube on its own', async ({ page }) => {
     const youtube: string[] = [];
     await page.route(/youtube/, (route) => {
       youtube.push(route.request().url());
       return route.abort();
     });
     await page.goto(ELCANO);
+    await expect(page.locator('#film-top')).toContainText('AI-generated historical dramatization');
     const video = page.locator('section[aria-labelledby="video"]');
-    await expect(video).toContainText('AI-generated historical dramatization');
+    await expect(video.getByRole('link', { name: /film plays at the top/ })).toBeVisible();
     await expect(video.locator('iframe')).toHaveCount(0);
     expect(youtube).toEqual([]);
-    await video.getByRole('button', { name: /^Play video/ }).click();
-    await expect(video.locator('iframe')).toHaveAttribute(
-      'src',
-      new RegExp(`youtube-nocookie\\.com/embed/${elcano.video!.src}\\?`),
-    );
   });
 
   test.skip('hides a film until it is published (all 14 published)', async ({ page }) => {

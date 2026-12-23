@@ -4,6 +4,7 @@ import SeaChart from '../components/story-mode/SeaChart.astro';
 import StoryBar from '../components/story-mode/StoryBar.astro';
 import StoryDeck from '../components/story-mode/StoryDeck.astro';
 import Feed from '../components/feed/Feed.astro';
+import DesktopHome from '../components/home/DesktopHome.astro';
 import { getLegends } from '../lib/content';
 import { siteJsonLd } from '../lib/jsonld';
 import { buildScale, toTimeline } from '../lib/timeline';
@@ -15,6 +16,14 @@ const scale = buildScale(items);
 const description =
   'Fourteen Spanish explorers, commanders and pioneers, in the order their defining moments happened — each told in two minutes, sourced to the archive.';
 const jsonLd = JSON.stringify(siteJsonLd(Astro.site!, description));
+// The desktop facts card shows a real pair from the book: Elcano's 60 aboard, 18 home.
+const elcanoFacts = items.find((i) => i.slug === 'juan-sebastian-elcano')?.legend.data.facts;
+const from = elcanoFacts?.find((f) => f.value === '60');
+const to = elcanoFacts?.find((f) => f.value === '18');
+const pair =
+  from && to
+    ? { from: from.value, to: to.value, fromLabel: from.label, toLabel: to.label }
+    : undefined;
 ---
 
 <BaseLayout title="Legends of Spain" description={description} stage>
@@ -25,6 +34,7 @@ const jsonLd = JSON.stringify(siteJsonLd(Astro.site!, description));
       document.documentElement.classList.add('feed-off');
   </script>
   <Feed legends={items.map((i) => i.legend)} start={scale.start} end={scale.end} />
+  <DesktopHome legends={items.map((i) => i.legend)} facts={pair} />
   <div class="stage" data-story-stage data-mode="timeline">
     <SeaChart legends={items.map((i) => i.legend)} />
     {items.map((item, i) => (
@@ -37,6 +47,7 @@ const jsonLd = JSON.stringify(siteJsonLd(Astro.site!, description));
 <script>
   import '../scripts/story-player';
   import '../scripts/feed';
+  import '../scripts/desktop-home';
 </script>
 
 <style>
@@ -47,6 +58,12 @@ const jsonLd = JSON.stringify(siteJsonLd(Astro.site!, description));
     height: calc(100svh - 66px);
     min-height: 560px;
     overflow: hidden;
+  }
+  @media (min-width: 768px) {
+    /* Desktop opens on the film-first home; the sea chart and stories stay one click away. */
+    :global(html:not(.feed-off)) .stage {
+      display: none;
+    }
   }
   @media (max-width: 767px) {
     /* Phones open on the feed; the book stays one tap away (#feed-off, #story/...). */

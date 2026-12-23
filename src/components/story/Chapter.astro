@@ -2,7 +2,8 @@
 import Citations from './Citations.astro';
 import ReadMore from './ReadMore.astro';
 import VerificationBadge from './VerificationBadge.astro';
-import type { Chapter, Legend } from '../../lib/schema';
+import Portrait from '../media/Portrait.astro';
+import type { Chapter, Legend, Media } from '../../lib/schema';
 import { withBase } from '../../lib/paths';
 import { CHAPTER_NUMERAL } from '../../i18n/en';
 
@@ -13,14 +14,29 @@ interface Props {
   first?: boolean;
   /** The chapter's AI-generated painted loop, if the film made one: shown above the text. */
   loop?: Legend['storyLoops'][number];
+  /** A historical portrait for a chapter without a loop (desktop rows need a picture). */
+  portrait?: { slug: string; name: string; media: Media };
+  /** Desktop rows alternate picture and text sides. */
+  index?: number;
 }
-const { chapter, citations, first = false, loop } = Astro.props;
+const { chapter, citations, first = false, loop, portrait, index = 0 } = Astro.props;
+const hasMedia = Boolean(loop || portrait);
+const flip = index % 2 === 1;
 ---
 
-<section id={chapter.key} aria-labelledby={`${chapter.key}-title`} class="flex flex-col gap-3.5">
+<section
+  id={chapter.key}
+  aria-labelledby={`${chapter.key}-title`}
+  class:list={[
+    'chapter-row flex flex-col gap-3.5 scroll-mt-24',
+    hasMedia && 'md:grid md:grid-cols-2 md:items-center md:gap-x-14 md:gap-y-0',
+  ]}
+>
   {loop && (
-    <figure class="m-0 mb-1 flex flex-col gap-1.5">
-      <div class="relative aspect-video overflow-hidden rounded-xl bg-umber">
+    <figure
+      class:list={['chapter-media m-0 mb-1 flex flex-col gap-1.5 md:mb-0', flip && 'md:order-2']}
+    >
+      <div class="relative aspect-video overflow-hidden rounded-xl bg-umber md:aspect-[4/3.6] md:rounded-3xl">
         <video
           class="absolute inset-0 h-full w-full object-cover"
           muted
@@ -40,32 +56,59 @@ const { chapter, citations, first = false, loop } = Astro.props;
       </figcaption>
     </figure>
   )}
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    <h3
-      id={`${chapter.key}-title`}
-      class="m-0 font-sc text-[28px] leading-tight font-normal text-umber sm:text-3xl"
+  {!loop && portrait && (
+    <div
+      class:list={[
+        'chapter-media mx-auto w-full max-w-[340px] md:max-w-[400px]',
+        flip && 'md:order-2',
+      ]}
     >
-      {CHAPTER_NUMERAL[chapter.key]} · {chapter.title}
-    </h3>
-    <VerificationBadge status={chapter.status} />
-  </div>
-  <p class:list={['m-0 text-lg leading-[1.7] sm:text-[19px]', first && 'dropcap']}>
-    {chapter.body}
-    <Citations numbers={citations} prefix={chapter.key} />
-  </p>
-  {chapter.more && (
-    <ReadMore>
-      <p class="m-0">{chapter.more}</p>
-    </ReadMore>
+      <Portrait slug={portrait.slug} name={portrait.name} media={portrait.media} />
+    </div>
   )}
+  <div class="flex flex-col gap-3.5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h3
+        id={`${chapter.key}-title`}
+        class="m-0 font-sc text-[28px] leading-tight font-normal text-umber sm:text-3xl"
+      >
+        {CHAPTER_NUMERAL[chapter.key]} · {chapter.title}
+      </h3>
+      <VerificationBadge status={chapter.status} />
+    </div>
+    <p class:list={['m-0 text-lg leading-[1.7] sm:text-[19px]', first && 'dropcap']}>
+      {chapter.body}
+      <Citations numbers={citations} prefix={chapter.key} />
+    </p>
+    {chapter.more && (
+      <ReadMore>
+        <p class="m-0">{chapter.more}</p>
+      </ReadMore>
+    )}
+  </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .chapter-media :global(video),
+    .chapter-media :global(img) {
+      transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .chapter-media:hover :global(video),
+    .chapter-media:hover :global(img) {
+      transform: scale(1.05);
+    }
+  }
+</style>
 
 <script>
   // Chapter loops play only while on screen, never with reduced motion or data saving.
   import { inView } from 'motion';
 
   type NetInfo = { saveData?: boolean };
-  const saveData = Boolean((navigator as Navigator & { connection?: NetInfo }).connection?.saveData);
+  const saveData = Boolean(
+    (navigator as Navigator & { connection?: NetInfo }).connection?.saveData,
+  );
   if (!saveData && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     for (const video of document.querySelectorAll<HTMLVideoElement>('[data-chapter-loop]')) {
       inView(

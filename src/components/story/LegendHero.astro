@@ -1,0 +1,320 @@
+---
+import type { LegendEntry } from '../../lib/content';
+import { lifespan } from '../../lib/legends';
+import { legendPath, withBase } from '../../lib/paths';
+import { CATEGORY_LABEL, VALUE_LABEL, centuryLabel } from '../../i18n/en';
+
+/**
+ * The top of a legend page, film first.
+ * - Phones: the vertical film fills the screen width and starts muted when on screen
+ *   (never with reduced motion or data saving); the text follows on the dark ground.
+ * - Desktop: a split hero over a blurred silent loop: the vertical film on the left
+ *   (it plays with sound only when pressed), the name, tagline and hook on the right.
+ * Without JavaScript the film keeps its native controls everywhere.
+ */
+interface Props {
+  legend: LegendEntry;
+  /** Position on the timeline, 1-based, and the timeline neighbours. */
+  position?: { n: number; total: number };
+  previous?: LegendEntry;
+  next?: LegendEntry;
+}
+const { legend, position, previous, next } = Astro.props;
+const d = legend.data;
+const video = d.video?.status === 'published' ? d.video : undefined;
+const vertical = video?.vertical;
+const bgLoop = d.storyLoops.find((l) => l.chapter === 'moment') ?? d.storyLoops[0];
+const clock = video?.durationSec
+  ? `${Math.floor(video.durationSec / 60)}:${String(video.durationSec % 60).padStart(2, '0')}`
+  : undefined;
+const spoken = video?.durationSec
+  ? `${Math.floor(video.durationSec / 60)} minute ${video.durationSec % 60} seconds`
+  : '';
+const eyebrow = [
+  d.keyEvent?.year,
+  ...d.categories.map((c) => CATEGORY_LABEL[c]),
+  position && `${position.n} of ${position.total} on the timeline`,
+]
+  .filter(Boolean)
+  .join(' · ');
+const words = d.name.display.split(' ');
+---
+
+<section
+  class="lhero relative overflow-hidden bg-[#0b0a08] text-[#f3ebdd]"
+  aria-labelledby="legend-name"
+>
+  {bgLoop && (
+    <div class="absolute inset-0 hidden md:block" aria-hidden="true">
+      <video
+        class="lhero-bg absolute -inset-10 h-[calc(100%+80px)] w-[calc(100%+80px)] max-w-none object-cover"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster={withBase(`${bgLoop.file}.jpg`)}
+        data-hero-bg
+      >
+        <source src={withBase(`${bgLoop.file}.webm`)} type="video/webm" />
+        <source src={withBase(`${bgLoop.file}.mp4`)} type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 bg-[linear-gradient(90deg,rgb(11_10_8/0.2)_0%,rgb(11_10_8/0.75)_50%,rgb(11_10_8/0.92)_100%),linear-gradient(to_top,#0b0a08_0%,rgb(11_10_8/0)_25%)]"></div>
+    </div>
+  )}
+
+  <div class="relative mx-auto grid max-w-6xl items-center md:grid-cols-[minmax(0,380px)_minmax(0,1fr)] md:gap-14 md:px-6 md:py-16 lg:grid-cols-[minmax(0,410px)_minmax(0,1fr)] lg:gap-20">
+    {vertical && (
+      <div id="film-top" class="scroll-mt-20">
+        <div class="relative mx-auto aspect-[9/16] max-h-[80svh] overflow-hidden bg-black md:max-h-none md:rounded-[30px] md:shadow-[0_40px_90px_rgb(0_0_0/0.7),0_0_0_1px_rgb(243_235_221/0.15)]">
+          <video
+            class="absolute inset-0 h-full w-full object-cover"
+            controls
+            muted
+            playsinline
+            preload="metadata"
+            poster={withBase(vertical.poster)}
+            aria-label={`${d.name.display}: AI-generated historical dramatization`}
+            data-vertical-film
+          >
+            <source src={withBase(vertical.src)} type="video/mp4" />
+            {video?.captions && (
+              <track
+                kind="captions"
+                src={withBase(video.captions)}
+                srclang="en"
+                label="English"
+                default
+              />
+            )}
+          </video>
+          <button
+            type="button"
+            class="lhero-play absolute inset-0 hidden cursor-pointer place-items-center bg-transparent"
+            aria-label={`Play the film${spoken && `, ${spoken}`}, with sound and captions`}
+            data-hero-play
+            hidden
+          >
+            <span class="lhero-pulse grid size-22 place-items-center rounded-full bg-[#e9c46a]">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="#2a1d06" aria-hidden="true">
+                <path d="M7 4.5v15l12-7.5z"></path>
+              </svg>
+            </span>
+          </button>
+          {clock && (
+            <span
+              aria-hidden="true"
+              data-hero-pill
+              class="pointer-events-none absolute right-4 bottom-4 hidden rounded-lg bg-black/60 px-2.5 py-1 font-ui text-[13px] font-semibold text-[#f3ebdd]"
+            >
+              {clock} · CC · sound
+            </span>
+          )}
+
+          <span class="pointer-events-none absolute top-3 left-3 rounded-md bg-burgundy px-2.5 py-1 font-ui text-[11px] font-semibold tracking-[0.08em] text-parchment uppercase md:top-4 md:left-4">
+            AI-generated historical dramatization
+          </span>
+        </div>
+      </div>
+    )}
+
+    <header class="flex min-w-0 flex-col gap-4 px-5 pt-8 pb-10 md:gap-5 md:px-0 md:py-0">
+      {(previous || next) && (
+        <nav aria-label="Timeline neighbours" class="hidden gap-2 font-ui text-sm md:flex">
+          {previous && (
+            <a
+              href={legendPath(previous.id)}
+              class="rounded-full bg-[#f3ebdd]/10 px-4 py-2.5 text-[#f3ebdd]/85 no-underline hover:bg-[#f3ebdd]/20 hover:text-white"
+            >
+              ‹ {previous.data.name.display}
+            </a>
+          )}
+          {next && (
+            <a
+              href={legendPath(next.id)}
+              class="rounded-full bg-[#f3ebdd]/10 px-4 py-2.5 text-[#f3ebdd]/85 no-underline hover:bg-[#f3ebdd]/20 hover:text-white"
+            >
+              {next.data.name.display} ›
+            </a>
+          )}
+        </nav>
+      )}
+      <p class="lhero-in m-0 font-ui text-[12px] font-semibold tracking-[0.08em] text-[#e9c46a] uppercase md:text-[13px]">
+        {eyebrow}
+      </p>
+      <h1
+        id="legend-name"
+        class="m-0 font-display text-[clamp(3rem,7.4vw,6.5rem)] leading-[0.95] font-normal tracking-[-0.015em]"
+      >
+        {words.map((w, i) => (
+          <>
+            <span class="lhero-word inline-block" style={`animation-delay:${i * 0.12}s`}>
+              {w}
+            </span>{' '}
+          </>
+        ))}
+      </h1>
+      <p
+        class="lhero-in m-0 font-ui text-[15px] font-semibold text-[#e9c46a] md:text-[17px]"
+        style="animation-delay:.4s"
+      >
+        {lifespan(d.dates)} · {d.role} · {d.origin.place}
+      </p>
+      <p
+        class="lhero-in m-0 max-w-[620px] font-display text-[clamp(1.375rem,2.4vw,1.875rem)] leading-snug italic"
+        style="animation-delay:.5s"
+      >
+        {d.tagline}
+      </p>
+      <p
+        class="lhero-in m-0 max-w-[620px] text-[17px] leading-relaxed text-[#f3ebdd]/80"
+        style="animation-delay:.6s"
+      >
+        {d.hook}
+      </p>
+      <ul
+        class="lhero-in m-0 flex list-none flex-wrap gap-2 p-0 font-ui text-[12px] text-[#f3ebdd]/75"
+        aria-label="At a glance"
+        style="animation-delay:.65s"
+      >
+        <li class="rounded-full border border-[#f3ebdd]/25 px-3 py-1">
+          {centuryLabel(d.centuries)}
+        </li>
+        <li class="rounded-full border border-[#f3ebdd]/25 px-3 py-1">
+          {VALUE_LABEL[d.values[0]!]}
+        </li>
+        <li class="rounded-full border border-[#f3ebdd]/25 px-3 py-1">{d.origin.place}</li>
+      </ul>
+      <div class="lhero-in mt-2 flex flex-wrap gap-3 font-ui" style="animation-delay:.75s">
+        {vertical && (
+          <a
+            href="#film-top"
+            class="inline-flex h-13 items-center gap-2.5 rounded-full bg-[#e9c46a] px-6 text-[16px] font-bold text-[#2a1d06] no-underline hover:bg-[#f0d488]"
+            data-hero-watch
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#2a1d06" aria-hidden="true">
+              <path d="M7 4.5v15l12-7.5z"></path>
+            </svg>
+            Watch the film{clock && ` · ${clock}`}
+          </a>
+        )}
+        <a
+          href="#story"
+          class="inline-flex h-13 items-center gap-2 rounded-full border-[1.5px] border-[#f3ebdd]/55 px-6 text-[16px] font-semibold text-[#f3ebdd] no-underline hover:border-[#f3ebdd] hover:text-white"
+        >
+          Read the story · 2 min
+        </a>
+        {d.keyEvent && (
+          <a
+            href={withBase(`#story/${legend.id}`)}
+            class="inline-flex h-13 items-center gap-2 rounded-full px-3 text-[15px] font-semibold text-[#f3ebdd]/80 no-underline hover:text-white"
+            data-play-story
+          >
+            Play the story <span aria-hidden="true">▸</span>
+          </a>
+        )}
+      </div>
+    </header>
+  </div>
+</section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .lhero-word,
+    .lhero-in {
+      animation: lhero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .lhero-pulse {
+      box-shadow: 0 0 0 0 rgb(233 196 106 / 0.55);
+      animation: lhero-pulse 2s ease-out infinite;
+    }
+    .lhero-bg {
+      animation: lhero-drift 16s ease-in-out infinite alternate;
+    }
+  }
+  .lhero-bg {
+    filter: blur(30px) brightness(0.4) saturate(1.2);
+  }
+  @keyframes lhero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+      filter: blur(12px);
+    }
+  }
+  @keyframes lhero-pulse {
+    50% {
+      box-shadow: 0 0 0 18px rgb(233 196 106 / 0);
+    }
+  }
+  @keyframes lhero-drift {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1.18);
+    }
+  }
+  @media (min-width: 768px) {
+    .lhero-play:not([hidden]) {
+      display: grid;
+    }
+  }
+</style>
+
+<script>
+  // Phones: the film starts muted when on screen, like the feed. Desktop: it waits behind the
+  // play button and starts with sound. The blurred background loop plays on desktop only.
+  // Nothing autoplays with reduced motion or data saving.
+  import { inView } from 'motion';
+
+  type NetInfo = { saveData?: boolean };
+  const saveData = Boolean(
+    (navigator as Navigator & { connection?: NetInfo }).connection?.saveData,
+  );
+  const calm = saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const desktop = window.matchMedia('(min-width: 768px)');
+  const film = document.querySelector<HTMLVideoElement>('#film-top [data-vertical-film]');
+  const button = document.querySelector<HTMLButtonElement>('[data-hero-play]');
+  const bg = document.querySelector<HTMLVideoElement>('[data-hero-bg]');
+
+  const playWithSound = () => {
+    if (!film) return;
+    if (button) button.hidden = true;
+    document.querySelector<HTMLElement>('[data-hero-pill]')?.remove();
+    film.controls = true;
+    film.muted = false;
+    void film.play().catch(() => {
+      film.muted = true;
+      void film.play().catch(() => {});
+    });
+  };
+
+  if (film) {
+    if (desktop.matches && button) {
+      film.controls = false;
+      button.hidden = false;
+      document.querySelector('[data-hero-pill]')?.classList.remove('hidden');
+      button.addEventListener('click', playWithSound);
+    } else if (!calm) {
+      inView(
+        film,
+        () => {
+          void film.play().catch(() => {});
+          return () => film.pause();
+        },
+        { amount: 0.4 },
+      );
+    }
+    document.querySelector('[data-hero-watch]')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      film.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+      playWithSound();
+    });
+  }
+  if (bg && desktop.matches && !calm) {
+    inView(bg, () => {
+      void bg.play().catch(() => {});
+      return () => bg.pause();
+    });
+  }
+</script>

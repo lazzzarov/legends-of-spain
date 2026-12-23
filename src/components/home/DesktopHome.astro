@@ -1,0 +1,1154 @@
+---
+import type { LegendEntry } from '../../lib/content';
+import { legendPath, withBase } from '../../lib/paths';
+import { CATEGORY_LABEL } from '../../i18n/en';
+
+/**
+ * The home page from 768px up, films first: a hero that cycles through every legend's painted
+ * loop, a reel of all fourteen films (silent loops preview on hover), a timeline of defining
+ * moments and the three ways in (film, facts, story). Server-rendered with the first legend, so
+ * it reads without JavaScript; src/scripts/desktop-home.ts adds the cycling and previews.
+ * The sea chart and story mode stay one click away ("Play the whole book").
+ */
+interface Props {
+  /** Legends in timeline order. */
+  legends: LegendEntry[];
+  /** Elcano's sixty → eighteen, if present: the facts card shows a real pair from the book. */
+  facts?: { from: string; to: string; fromLabel: string; toLabel: string };
+}
+const { legends, facts } = Astro.props;
+
+const clock = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '');
+const items = legends.map((l, i) => {
+  const d = l.data;
+  const v = d.video?.status === 'published' ? d.video : undefined;
+  const loop = d.storyLoops.find((x) => x.chapter === 'moment') ?? d.storyLoops[0];
+  return {
+    n: i + 1,
+    slug: l.id,
+    name: d.name.display,
+    year: d.keyEvent?.year ?? d.dates.born.year,
+    event: d.keyEvent?.label ?? '',
+    era: [d.keyEvent?.year, CATEGORY_LABEL[d.categories[0]!]].filter(Boolean).join(' · '),
+    tagline: d.tagline,
+    film: clock(v?.durationSec),
+    href: legendPath(l.id),
+    poster9: v?.vertical ? withBase(v.vertical.poster) : '',
+    loop: loop
+      ? {
+          webm: withBase(`${loop.file}.webm`),
+          mp4: withBase(`${loop.file}.mp4`),
+          poster: withBase(`${loop.file}.jpg`),
+          alt: loop.alt,
+        }
+      : undefined,
+  };
+});
+const first = items[0]!;
+const total = items.length;
+const years = items.map((i) => i.year);
+const start = Math.floor(Math.min(...years) / 50) * 50;
+const end = Math.ceil(Math.max(...years) / 50) * 50;
+const pos = (y: number) => `${(((y - start) / (end - start)) * 100).toFixed(2)}%`;
+const ticks: number[] = [];
+for (let y = start; y <= end; y += 50) ticks.push(y);
+const elcano = items.find((i) => i.slug === 'juan-sebastian-elcano') ?? first;
+const words = first.name.split(' ');
+---
+
+<div class="dhome" data-dhome data-items={JSON.stringify(items)}>
+  <!-- HERO -->
+  <section class="dh-hero" aria-label="Featured legend">
+    <div class="dh-bg" aria-hidden="true">
+      {first.loop && (
+        <video
+          class="dh-bg-video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster={first.loop.poster}
+          data-dh-bg
+        >
+          <source src={first.loop.webm} type="video/webm" />
+          <source src={first.loop.mp4} type="video/mp4" />
+        </video>
+      )}
+    </div>
+    <div class="dh-shade" aria-hidden="true"></div>
+
+    <div class="dh-hero-grid">
+      <div class="dh-copy" data-dh-copy>
+        <p class="dh-eyebrow dh-in" data-dh-era>
+          {first.era} · {first.event}
+        </p>
+        <p class="dh-name" data-dh-name>
+          {words.map((w, i) => (
+            <>
+              <span class="dh-word" style={`animation-delay:${i * 0.12}s`}>
+                {w}
+              </span>{' '}
+            </>
+          ))}
+        </p>
+        <p class="dh-tagline dh-in" style="animation-delay:.45s" data-dh-tagline>
+          {first.tagline}
+        </p>
+        <div class="dh-actions dh-in" style="animation-delay:.65s">
+          <a href={`${first.href}#film-top`} class="dh-btn dh-btn-gold" data-dh-watch>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#2a1d06" aria-hidden="true">
+              <path d="M7 4.5v15l12-7.5z"></path>
+            </svg>
+            <span class="dh-shim">
+              Watch the film · <span data-dh-film>{first.film}</span>
+            </span>
+          </a>
+          <a href={first.href} class="dh-btn dh-btn-ghost" data-dh-dive>
+            Dive into the story
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+        <div class="dh-dots" data-dh-dots hidden>
+          {items.map((it, i) => (
+            <button
+              type="button"
+              class="dh-dot"
+              aria-label={`Show ${it.name}`}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              data-dh-dot={i}
+            >
+              <span>
+                <i></i>
+              </span>
+            </button>
+          ))}
+        </div>
+        <p class="dh-note">
+          <span data-dh-n>1</span> of {total} · AI-generated painting · silent loop ·
+          <a href={withBase('#feed-off')} class="dh-link">
+            Play the whole book as a story ▸
+          </a>
+        </p>
+      </div>
+
+      <div class="dh-stack" aria-hidden="true">
+        <div class="dh-tilt dh-tilt-l">
+          <img src={items[total - 1]!.poster9} alt="" data-dh-prev />
+        </div>
+        <div class="dh-tilt dh-tilt-r">
+          <img src={items[1]?.poster9} alt="" data-dh-next />
+        </div>
+        <a href={first.href} class="dh-card" tabindex="-1" data-dh-card>
+          {first.loop && (
+            <video
+              class="dh-card-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster={first.loop.poster}
+              data-dh-card-video
+            >
+              <source src={first.loop.webm} type="video/webm" />
+              <source src={first.loop.mp4} type="video/mp4" />
+            </video>
+          )}
+          <span class="dh-card-shade"></span>
+          <span class="dh-ai">AI-generated historical dramatization</span>
+          <span class="dh-card-foot">
+            <span class="dh-card-name" data-dh-card-name>
+              {first.name}
+            </span>
+            <span class="dh-play">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#2a1d06">
+                <path d="M7 4.5v15l12-7.5z"></path>
+              </svg>
+            </span>
+          </span>
+        </a>
+      </div>
+    </div>
+    <p class="dh-scroll">Scroll · {total} legends, in the order their defining moments happened</p>
+  </section>
+
+  <!-- REEL -->
+  <section class="dh-reel-wrap" aria-labelledby="dh-who">
+    <div class="dh-head">
+      <div>
+        <h1 id="dh-who" class="dh-h2">
+          Who came first?
+        </h1>
+        <p class="dh-sub">
+          Every legend has a film under 90 seconds. Hover to preview, click to dive in.
+        </p>
+      </div>
+      <div class="dh-arrows" data-dh-arrows hidden>
+        <button
+          type="button"
+          class="dh-arrow"
+          aria-label="Scroll the films back"
+          data-dh-arrow="-1"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          class="dh-arrow dh-arrow-on"
+          aria-label="Scroll the films on"
+          data-dh-arrow="1"
+        >
+          ›
+        </button>
+      </div>
+    </div>
+    <ol class="dh-reel" role="list" data-dh-reel>
+      {items.map((it, i) => (
+        <li>
+          <a href={it.href} class="dh-reel-card" data-dh-reel-card={i}>
+            {it.poster9 && <img src={it.poster9} alt="" loading="lazy" />}
+            <span class="dh-reel-shade" aria-hidden="true"></span>
+            <span class="dh-pill dh-pill-year">{it.year}</span>
+            {it.film && (
+              <span class="dh-pill dh-pill-film">
+                <span aria-hidden="true">▶ </span>
+                {it.film}
+              </span>
+            )}
+            <span class="dh-reel-text">
+              <span class="dh-reel-name">{it.name}</span>
+              <span class="dh-reel-event">{it.event}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="dh-fine">
+      Posters are stills from AI-generated historical dramatizations. Only silent loops play on
+      hover; films with sound start when you press play.
+    </p>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="dh-timeline" aria-labelledby="dh-tl-title">
+    <div class="dh-tl-grid">
+      <div class="dh-tl-copy">
+        <p class="dh-eyebrow" id="dh-tl-title">
+          The timeline · {start}–{end}
+        </p>
+        <p class="dh-tl-name" data-dh-tl-name>
+          {first.name}
+        </p>
+        <p class="dh-tl-event" data-dh-tl-event>
+          {first.year} · {first.event}
+        </p>
+        <p class="dh-tl-tagline" data-dh-tl-tagline>
+          {first.tagline}
+        </p>
+      </div>
+      <div class="dh-track">
+        <div class="dh-line"></div>
+        <div class="dh-line-gold" style={`width:${pos(first.year)}`} data-dh-tl-fill></div>
+        {ticks.map((y) => (
+          <span class="dh-tick" style={`left:${pos(y)}`} aria-hidden="true">
+            {y}
+          </span>
+        ))}
+        {/* Pointer-only: the reel above links every legend for keyboard and screen readers. */}
+        <div aria-hidden="true">
+          {items.map((it, i) => (
+            <span
+              class:list={[
+                'dh-marker',
+                i % 2 === 0 ? 'dh-marker-hi' : 'dh-marker-lo',
+                i === 0 && 'is-on',
+              ]}
+              style={`left:${pos(it.year)}`}
+              title={`${it.year}: ${it.name}`}
+              data-href={it.href}
+              data-dh-marker={i}
+            >
+              <span class="dh-marker-dot"></span>
+              <span class="dh-marker-stem"></span>
+            </span>
+          ))}
+        </div>
+        <div class="dh-float" style={`left:${pos(first.year)}`} aria-hidden="true" data-dh-float>
+          <img src={first.poster9} alt="" data-dh-float-img />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="dh-how" aria-labelledby="dh-how-title">
+    <h2 id="dh-how-title" class="dh-h2 dh-ink">
+      Watch it. Check it. Read it.
+    </h2>
+    <p class="dh-sub dh-ink-soft">
+      Each legend opens with its film, then the numbers that matter, then the full story, with a
+      source behind every claim.
+    </p>
+    <div class="dh-how-grid">
+      <a href={`${elcano.href}#film-top`} class="dh-how-card dh-dark">
+        <span class="dh-how-media">
+          {elcano.loop && <img src={elcano.loop.poster} alt="" loading="lazy" />}
+          <span class="dh-how-play" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#2a1d06">
+              <path d="M7 4.5v15l12-7.5z"></path>
+            </svg>
+          </span>
+        </span>
+        <span class="dh-how-body">
+          <span class="dh-how-step">1 · The film</span>
+          <span class="dh-how-title">The story in under 90 seconds</span>
+          <span class="dh-how-text">
+            Narrated from the sourced text, captioned, and labelled as an AI-generated
+            dramatization.
+          </span>
+        </span>
+      </a>
+      <a href={`${elcano.href}#facts`} class="dh-how-card dh-dark dh-facts">
+        {facts ? (
+          <span class="dh-pair">
+            <span data-dh-count={facts.from}>{facts.from}</span>
+            <svg
+              width="36"
+              height="36"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#E9C46A"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 12h16M14 6l6 6-6 6"></path>
+            </svg>
+            <span class="dh-gold" data-dh-count={facts.to}>
+              {facts.to}
+            </span>
+          </span>
+        ) : (
+          <span class="dh-pair">✓</span>
+        )}
+        {facts && (
+          <span class="dh-how-text">
+            {facts.fromLabel}; {facts.toLabel.charAt(0).toLowerCase() + facts.toLabel.slice(1)}. (
+            {elcano.name})
+          </span>
+        )}
+        <span class="dh-badges">
+          <span class="dh-badge dh-badge-ok">✓ Verified</span>
+          <span class="dh-badge dh-badge-q">? Disputed</span>
+          <span class="dh-badge-note">on every fact</span>
+        </span>
+        <span class="dh-how-step">2 · Key facts</span>
+      </a>
+      <a href={`${elcano.href}#story`} class="dh-how-card dh-light">
+        <span class="dh-how-media">
+          {elcano.loop && (
+            <img
+              src={elcano.loop.poster.replace('loop-moment', 'loop-legacy')}
+              alt=""
+              loading="lazy"
+            />
+          )}
+        </span>
+        <span class="dh-how-body">
+          <span class="dh-how-step dh-brown">3 · The story</span>
+          <span class="dh-how-title">Five chapters, every claim cited</span>
+          <span class="dh-how-text dh-ink-soft">
+            From the beginning to the legacy, with the other side of the story and the places you
+            can still visit.
+          </span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="dh-foot">
+    <span class="dh-foot-brand">Legends of Spain</span>
+    <nav aria-label="Site">
+      <a href={withBase('legends/')}>All legends</a>
+      <a href={withBase('why/')}>Why we tell these stories</a>
+      <a href={withBase('credits/')}>Credits</a>
+    </nav>
+    <span>Code MIT · Text CC BY-SA 4.0 · Media licensed per asset · AI content labelled</span>
+  </footer>
+</div>
+
+<style>
+  .dhome {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    :global(html:not(.feed-off)) .dhome {
+      display: block;
+    }
+  }
+  .dhome {
+    background: #0b0a08;
+    color: #f3ebdd;
+    font-family: var(--font-ui);
+    overflow: hidden;
+  }
+  .dhome a {
+    color: inherit;
+  }
+  /* Hero */
+  .dh-hero {
+    position: relative;
+    min-height: min(880px, calc(100svh - 64px));
+    overflow: hidden;
+  }
+  .dh-bg,
+  .dh-shade {
+    position: absolute;
+    inset: 0;
+  }
+  .dh-bg-video {
+    position: absolute;
+    inset: -40px;
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    max-width: none;
+    object-fit: cover;
+    filter: blur(28px) brightness(0.45) saturate(1.2);
+  }
+  .dh-shade {
+    background:
+      linear-gradient(
+        90deg,
+        rgb(11 10 8 / 0.92) 0%,
+        rgb(11 10 8 / 0.55) 46%,
+        rgb(11 10 8 / 0.15) 100%
+      ),
+      linear-gradient(to top, #0b0a08 0%, rgb(11 10 8 / 0) 30%);
+  }
+  .dh-hero-grid {
+    position: relative;
+    max-width: 1312px;
+    margin: 0 auto;
+    padding: 72px 48px 110px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    gap: 64px;
+    align-items: center;
+  }
+  .dh-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 700px;
+  }
+  .dh-eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e9c46a;
+  }
+  .dh-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(56px, 7.4vw, 112px);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+  }
+  .dh-word {
+    display: inline-block;
+  }
+  .dh-tagline {
+    margin: 0;
+    max-width: 560px;
+    font-size: 21px;
+    line-height: 1.5;
+    color: rgb(243 235 221 / 0.88);
+  }
+  .dh-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .dh-btn {
+    height: 56px;
+    padding: 0 26px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+  }
+  .dh-btn-gold {
+    background: #e9c46a;
+    color: #2a1d06 !important;
+  }
+  .dh-btn-ghost {
+    border: 1.5px solid rgb(243 235 221 / 0.55);
+    background: rgb(11 10 8 / 0.3);
+    font-weight: 600;
+  }
+  .dh-btn-ghost:hover {
+    border-color: #f3ebdd;
+  }
+  .dh-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 30px;
+  }
+  .dh-dots[hidden] {
+    display: none;
+  }
+  .dh-dot {
+    all: unset;
+    cursor: pointer;
+    width: 34px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+  }
+  .dh-dot:focus-visible {
+    outline: 2px solid #e9c46a;
+    outline-offset: 2px;
+  }
+  .dh-dot > span {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 3px;
+    border-radius: 2px;
+    background: rgb(243 235 221 / 0.25);
+    overflow: hidden;
+  }
+  .dh-dot i {
+    position: absolute;
+    inset: 0 100% 0 0;
+    background: #e9c46a;
+  }
+  .dh-dot[aria-pressed='true'] i {
+    inset: 0;
+  }
+  .dh-note {
+    margin: 0;
+    font-size: 13px;
+    color: rgb(243 235 221 / 0.65);
+  }
+  .dh-link {
+    color: #e9c46a !important;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .dh-link:hover {
+    text-decoration: underline;
+  }
+  .dh-stack {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: 712px;
+  }
+  .dh-tilt {
+    position: absolute;
+    top: 10%;
+    width: 75%;
+    height: 75%;
+    border-radius: 24px;
+    overflow: hidden;
+    opacity: 0.45;
+    box-shadow: 0 30px 60px rgb(0 0 0 / 0.5);
+  }
+  .dh-tilt img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dh-tilt-l {
+    left: -38%;
+    transform: rotate(-7deg);
+  }
+  .dh-tilt-r {
+    right: -38%;
+    transform: rotate(7deg);
+  }
+  .dh-card {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    overflow: hidden;
+    background: #000;
+    box-shadow:
+      0 40px 90px rgb(0 0 0 / 0.7),
+      0 0 0 1px rgb(243 235 221 / 0.15);
+  }
+  .dh-card-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dh-card-shade {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 180px;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.85), transparent);
+  }
+  .dh-ai {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #6e1f2a;
+    color: #f3e9d2;
+  }
+  .dh-card-foot {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .dh-card-name {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.05;
+  }
+  .dh-play {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #e9c46a;
+    display: grid;
+    place-items: center;
+  }
+  .dh-scroll {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 30px;
+    margin: 0;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: rgb(243 235 221 / 0.6);
+  }
+  /* Reel */
+  .dh-reel-wrap {
+    padding: 90px 0 40px;
+  }
+  .dh-head {
+    max-width: 1312px;
+    margin: 0 auto 30px;
+    padding: 0 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .dh-h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(44px, 4.4vw, 60px);
+    line-height: 1;
+  }
+  .dh-sub {
+    margin: 12px 0 0;
+    font-size: 18px;
+    color: rgb(243 235 221 / 0.75);
+    max-width: 640px;
+  }
+  .dh-arrows {
+    display: flex;
+    gap: 10px;
+  }
+  .dh-arrows[hidden] {
+    display: none;
+  }
+  .dh-arrow {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.5px solid rgb(243 235 221 / 0.35);
+    background: none;
+    color: #f3ebdd;
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .dh-arrow-on {
+    background: #f3ebdd;
+    color: #0b0a08;
+  }
+  .dh-reel {
+    display: flex;
+    gap: 18px;
+    margin: 0;
+    padding: 16px max(48px, calc((100vw - 1312px) / 2 + 48px)) 26px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .dh-reel::-webkit-scrollbar {
+    display: none;
+  }
+  .dh-reel > li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .dh-reel-card {
+    position: relative;
+    display: block;
+    width: 210px;
+    height: 373px;
+    border-radius: 18px;
+    overflow: hidden;
+    text-decoration: none;
+    background: #1a1612;
+  }
+  .dh-reel-card img,
+  .dh-reel-card video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dh-reel-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgb(11 10 8 / 0.95) 0%,
+      rgb(11 10 8 / 0.2) 50%,
+      rgb(11 10 8 / 0) 70%
+    );
+  }
+  .dh-pill {
+    position: absolute;
+    top: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgb(11 10 8 / 0.7);
+  }
+  .dh-pill-year {
+    left: 14px;
+    color: #e9c46a;
+  }
+  .dh-pill-film {
+    right: 14px;
+    font-weight: 600;
+  }
+  .dh-reel-text {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .dh-reel-name {
+    font-family: var(--font-display);
+    font-size: 23px;
+    line-height: 1.05;
+  }
+  .dh-reel-event {
+    font-size: 12px;
+    line-height: 1.35;
+    color: rgb(243 235 221 / 0.75);
+  }
+  .dh-fine {
+    max-width: 1312px;
+    margin: 0 auto;
+    padding: 0 48px;
+    font-size: 12px;
+    color: rgb(243 235 221 / 0.6);
+  }
+  /* Timeline */
+  .dh-timeline {
+    max-width: 1312px;
+    margin: 0 auto;
+    padding: 70px 48px 90px;
+  }
+  .dh-tl-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    gap: 64px;
+    align-items: center;
+  }
+  .dh-tl-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 220px;
+  }
+  .dh-tl-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 46px;
+    line-height: 1.05;
+  }
+  .dh-tl-event {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: rgb(243 235 221 / 0.85);
+  }
+  .dh-tl-tagline {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgb(243 235 221 / 0.65);
+  }
+  .dh-track {
+    position: relative;
+    height: 300px;
+  }
+  .dh-line,
+  .dh-line-gold {
+    position: absolute;
+    left: 0;
+    top: 200px;
+    height: 2px;
+  }
+  .dh-line {
+    right: 0;
+    background: rgb(243 235 221 / 0.22);
+  }
+  .dh-line-gold {
+    background: #e9c46a;
+    transition: width 0.4s;
+  }
+  .dh-tick {
+    position: absolute;
+    top: 220px;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: rgb(243 235 221 / 0.6);
+  }
+  .dh-marker {
+    cursor: pointer;
+    position: absolute;
+    width: 24px;
+    margin-left: -12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+  }
+  .dh-marker-hi {
+    top: 136px;
+    height: 66px;
+  }
+  .dh-marker-lo {
+    top: 160px;
+    height: 42px;
+  }
+  .dh-marker-dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f3ebdd;
+    box-shadow: 0 0 0 4px rgb(243 235 221 / 0.08);
+    transition: all 0.25s;
+  }
+  .dh-marker.is-on .dh-marker-dot {
+    width: 16px;
+    height: 16px;
+    background: #e9c46a;
+    box-shadow: 0 0 0 4px rgb(233 196 106 / 0.3);
+  }
+  .dh-marker-stem {
+    width: 1px;
+    flex: 1;
+    background: rgb(243 235 221 / 0.25);
+  }
+  .dh-float {
+    position: absolute;
+    top: 6px;
+    transform: translateX(-50%);
+    width: 84px;
+    height: 120px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow:
+      0 14px 30px rgb(0 0 0 / 0.55),
+      0 0 0 2px #e9c46a;
+    transition: left 0.4s;
+  }
+  .dh-float img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* How */
+  .dh-how {
+    background: #f7f1e6;
+    color: #1d1a15;
+    padding: 80px max(48px, calc((100vw - 1312px) / 2 + 48px)) 100px;
+  }
+  .dh-ink {
+    color: #1d1a15;
+  }
+  .dh-ink-soft {
+    color: #5a4b33 !important;
+  }
+  .dh-how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 44px;
+  }
+  .dh-how-card {
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+  }
+  .dh-dark {
+    background: #0b0a08;
+    color: #f3ebdd !important;
+  }
+  .dh-light {
+    background: #fff;
+    border: 1px solid #e3d8c4;
+    color: #1d1a15 !important;
+  }
+  .dh-how-media {
+    position: relative;
+    height: 250px;
+    display: block;
+    overflow: hidden;
+  }
+  .dh-how-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dh-how-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    border-radius: 50%;
+    background: #e9c46a;
+    display: grid;
+    place-items: center;
+  }
+  .dh-how-body {
+    padding: 22px 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dh-how-step {
+    font-size: 13px;
+    font-weight: 700;
+    color: #e9c46a;
+  }
+  .dh-brown {
+    color: #8a5a12;
+  }
+  .dh-how-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.15;
+  }
+  .dh-how-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgb(243 235 221 / 0.78);
+  }
+  .dh-facts {
+    padding: 28px 26px;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .dh-pair {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    font-family: var(--font-display);
+    font-size: 92px;
+    line-height: 0.85;
+    font-variant-numeric: tabular-nums;
+  }
+  .dh-pair svg {
+    margin-bottom: 12px;
+  }
+  .dh-gold {
+    color: #e9c46a;
+  }
+  .dh-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .dh-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .dh-badge-ok {
+    background: #2f5d3a;
+    color: #e6f2e8;
+  }
+  .dh-badge-q {
+    background: #8a4b0f;
+    color: #fff3e2;
+  }
+  .dh-badge-note {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgb(243 235 221 / 0.7);
+  }
+  .dh-foot {
+    max-width: 1312px;
+    margin: 0 auto;
+    padding: 44px 48px 54px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 32px;
+    font-size: 14px;
+    color: rgb(243 235 221 / 0.7);
+  }
+  .dh-foot nav {
+    display: flex;
+    gap: 22px;
+  }
+  .dh-foot a {
+    color: #f3ebdd;
+  }
+  .dh-foot-brand {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: #f3ebdd;
+  }
+  @media (max-width: 1023px) {
+    .dh-hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+      gap: 40px;
+      padding: 56px 32px 100px;
+    }
+    .dh-tl-grid,
+    .dh-how-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .dh-head,
+    .dh-fine,
+    .dh-timeline,
+    .dh-foot {
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+  }
+  /* Motion: only with no reduced-motion preference. */
+  @media (prefers-reduced-motion: no-preference) {
+    .dh-word,
+    .dh-in {
+      animation: dh-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .dh-bg-video {
+      animation: dh-drift 14s ease-in-out infinite alternate;
+    }
+    .dh-shim {
+      background: linear-gradient(110deg, #2a1d06 42%, #8a6418 50%, #2a1d06 58%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: dh-shim 2.8s linear infinite;
+    }
+    .dh-dot[aria-pressed='true'] i {
+      animation: dh-grow var(--dh-cycle, 7s) linear both;
+    }
+    .dh-reel-card,
+    .dh-how-card {
+      transition:
+        transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+        box-shadow 0.35s,
+        filter 0.35s;
+    }
+    .dh-reel-card:hover,
+    .dh-reel-card:focus-visible {
+      transform: translateY(-10px) scale(1.04);
+      box-shadow:
+        0 26px 60px rgb(0 0 0 / 0.6),
+        0 0 0 2px #e9c46a;
+    }
+    .dh-reel:hover .dh-reel-card:not(:hover) {
+      filter: brightness(0.55) saturate(0.7);
+    }
+    .dh-how-card:hover {
+      transform: translateY(-6px);
+    }
+  }
+  .dh-reel-card:focus-visible {
+    outline: 2px solid #e9c46a;
+    outline-offset: 3px;
+  }
+  @keyframes dh-rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+      filter: blur(12px);
+    }
+  }
+  @keyframes dh-drift {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1.18);
+    }
+  }
+  @keyframes dh-shim {
+    from {
+      background-position: 120% 0;
+    }
+    to {
+      background-position: -120% 0;
+    }
+  }
+  @keyframes dh-grow {
+    from {
+      inset: 0 100% 0 0;
+    }
+    to {
+      inset: 0;
+    }
+  }
+</style>

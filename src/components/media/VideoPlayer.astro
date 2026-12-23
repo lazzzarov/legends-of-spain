@@ -37,14 +37,25 @@ const minutes = video.durationSec
     The Story in {video.durationSec ? `${video.durationSec} Seconds` : 'Brief'}
   </SectionHeading>
   {video.vertical && (
-    <a href="#film-top" class="mb-3 inline-flex min-h-11 items-center gap-2 font-ui text-sm font-semibold text-burgundy md:hidden">
-      <span aria-hidden="true">▲</span> The film plays at the top of this page
-    </a>
+    <p class="m-0 mb-1 flex flex-wrap gap-x-6 font-ui text-sm font-semibold">
+      <a href="#film-top" class="inline-flex min-h-11 items-center gap-2 text-burgundy">
+        <span aria-hidden="true">▲</span> The film plays at the top of this page
+      </a>
+      {video.provider === 'youtube' && (
+        <a
+          href={`https://www.youtube.com/watch?v=${video.src}`}
+          class="hidden min-h-11 items-center gap-2 text-burgundy md:inline-flex"
+          rel="noopener"
+        >
+          Widescreen cut on YouTube <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </p>
   )}
   <div
     class:list={[
       'relative aspect-video overflow-hidden border border-ink bg-gradient-to-b from-[#2a1d14] via-umber to-burnt',
-      video.vertical && 'hidden md:block',
+      video.vertical && 'hidden',
     ]}
   >
     {video.provider === 'youtube' ? (
@@ -102,11 +113,9 @@ const minutes = video.durationSec
   <p class="mt-3 mb-0 text-base leading-relaxed">{video.description}</p>
   <p class="mt-1 mb-0 font-ui text-xs text-burnt">
     Captions available · no autoplay{video.tool && ` · made with ${video.tool}`}
-    {video.vertical && <span class="md:hidden"> · vertical cut for phones, served from this site</span>}
-    {video.provider === 'youtube' && (
-      <span class:list={[video.vertical && 'hidden md:inline']}>
-        {' · loads from YouTube (privacy-enhanced mode) only when you press play'}
-      </span>
+    {video.vertical && <span> · vertical cut, served from this site</span>}
+    {video.provider === 'youtube' && !video.vertical && (
+      <span>{' · loads from YouTube (privacy-enhanced mode) only when you press play'}</span>
     )}
   </p>
   <details class="mt-3 border-t border-dashed border-caramel pt-2">

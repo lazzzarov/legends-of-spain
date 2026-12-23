@@ -29,16 +29,20 @@ test.describe('phone feed', () => {
     await expect(page.locator('[data-story-stage]')).toBeHidden();
     const slides = feed.locator('[data-feed-slide][data-slug]:not([data-slug=""])');
     await expect(slides).toHaveCount(legends.length);
-    expect(await slides.evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.slug))).toEqual(
-      legends.map((l) => l.slug),
-    );
+    expect(
+      await slides.evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.slug)),
+    ).toEqual(legends.map((l) => l.slug));
     await expect(slides.first()).toContainText(first.data.name.display);
     await expect(slides.first()).toContainText('AI-generated historical dramatization');
     await expect(page.locator('[data-feed-count]')).toHaveText(`1 / ${legends.length}`);
     // Reduced motion: no autoplay, and every film waits for a tap before loading.
     const videos = feed.locator('video');
-    expect(await videos.evaluateAll((vs) => vs.every((v) => (v as HTMLVideoElement).paused))).toBe(true);
-    expect(await videos.evaluateAll((vs) => vs.map((v) => v.getAttribute('preload')))).toContain('none');
+    expect(await videos.evaluateAll((vs) => vs.every((v) => (v as HTMLVideoElement).paused))).toBe(
+      true,
+    );
+    expect(await videos.evaluateAll((vs) => vs.map((v) => v.getAttribute('preload')))).toContain(
+      'none',
+    );
   });
 
   test('every film it points to exists, with its poster', async ({ page }) => {
@@ -49,7 +53,11 @@ test.describe('phone feed', () => {
     expect(sources.length).toBe(legends.length);
     for (const [src, poster] of sources) {
       for (const path of [src!, poster!]) {
-        const file = join(import.meta.dirname, '../../public', path.replace('/legends-of-spain/', ''));
+        const file = join(
+          import.meta.dirname,
+          '../../public',
+          path.replace('/legends-of-spain/', ''),
+        );
         expect(existsSync(file), path).toBe(true);
       }
     }
@@ -129,20 +137,23 @@ test.describe('legend page order', () => {
     expect(order[1]).toBeLessThan(order[2]!);
   });
 
-  test('phones get the vertical film from this site; desktops the YouTube facade', async ({
+  test('the vertical film from this site leads the page on every screen', async ({
     page,
     isMobile,
   }) => {
     await page.goto(`legends/juan-sebastian-elcano/`);
-    const vertical = page.locator('[data-vertical-film]');
-    const facade = page.locator('[data-video-embed]');
-    if (isMobile) {
-      await expect(vertical).toBeVisible();
-      await expect(vertical).toHaveAttribute('aria-label', /AI-generated/);
-      await expect(facade).toBeHidden();
-    } else {
-      await expect(vertical).toBeHidden();
-      await expect(facade).toBeVisible();
+    const vertical = page.locator('#film-top [data-vertical-film]');
+    await expect(vertical).toBeVisible();
+    await expect(vertical).toHaveAttribute('aria-label', /AI-generated/);
+    // One film per page: the widescreen YouTube player stays a link, not a second player.
+    await expect(page.locator('[data-video-embed]')).toBeHidden();
+    if (!isMobile) {
+      // Desktop: a play button starts it with sound and captions.
+      const play = page.getByRole('button', { name: /Play the film/ });
+      await expect(play).toBeVisible();
+      await play.click();
+      await expect(play).toBeHidden();
+      await expect(vertical).toHaveAttribute('controls', '');
     }
   });
 });

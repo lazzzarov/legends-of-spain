@@ -19,7 +19,7 @@ const { items } = Astro.props;
 ></div>
 
 <details
-  class="group sticky top-0 z-30 border-b border-caramel bg-cream/95 font-ui text-sm backdrop-blur lg:hidden"
+  class="group sticky top-0 z-30 border-b border-caramel bg-cream/95 font-ui text-sm backdrop-blur md:hidden"
   data-story-menu
 >
   <summary class="mx-auto flex min-h-12 max-w-6xl cursor-pointer list-none items-center justify-between gap-3 px-4 sm:px-6 [&::-webkit-details-marker]:hidden">
@@ -55,7 +55,8 @@ const { items } = Astro.props;
   const ids = [...new Set(links.map((a) => a.hash.slice(1)))];
   const targets = ids
     .map((id) => document.getElementById(id))
-    .filter((el): el is HTMLElement => !!el);
+    .filter((el): el is HTMLElement => !!el)
+    .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
   const bar = document.querySelector<HTMLElement>('[data-reading-progress]');
   const menu = document.querySelector<HTMLDetailsElement>('[data-story-menu]');
   const current = document.querySelector<HTMLElement>('[data-story-menu-current]');
@@ -80,6 +81,9 @@ const { items } = Astro.props;
       const { top, height } = article.getBoundingClientRect();
       const progress = Math.min(1, Math.max(0, -top / Math.max(1, height - window.innerHeight)));
       bar.style.transform = `scaleX(${progress})`;
+      document
+        .querySelectorAll<HTMLElement>('[data-tab-progress]')
+        .forEach((el) => (el.style.transform = `scaleX(${progress})`));
     }
   };
 

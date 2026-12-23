@@ -40,14 +40,21 @@ test.describe('home timeline (step 1)', () => {
     await expect(bar(page)).toContainText(`1 / ${total}`);
   });
 
-  test('without JavaScript, faces are plain links to the legends', async ({ browser, isMobile }) => {
+  test('without JavaScript, faces are plain links to the legends', async ({
+    browser,
+    isMobile,
+  }) => {
     test.skip(isMobile, 'Phones get the film feed (see feed.spec.ts).');
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
+    // Desktop opens on the film-first home; without JavaScript its reel is a row of plain links.
     await page.goto('http://localhost:4400/legends-of-spain/');
     await expect(page.locator('[data-slide]:visible')).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Begin the story/ })).toBeHidden();
-    await page.getByRole('link', { name: new RegExp(first.data.name.display) }).click();
+    await page
+      .locator('[data-dh-reel]')
+      .getByRole('link', { name: new RegExp(first.data.name.display) })
+      .click();
     await expect(page).toHaveURL(new RegExp(`/legends/${first.slug}/$`));
     await context.close();
   });
